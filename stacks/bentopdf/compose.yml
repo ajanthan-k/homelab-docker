@@ -1,0 +1,10 @@
+services:
+  bentopdf:
+    image: ghcr.io/alam00000/bentopdf-simple:latest
+    container_name: bentopdf
+    restart: unless-stopped
+    networks: [caddy_proxy]
+
+networks:
+  caddy_proxy:
+    external: true

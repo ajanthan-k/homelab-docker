@@ -1,0 +1,13 @@
+services:
+  qui:
+    image: ghcr.io/autobrr/qui:latest
+    container_name: qui
+    restart: unless-stopped
+    volumes:
+      - ./data/qui:/config
+      - /mnt/data/torrents:/data/torrents
+    networks: [caddy_proxy]
+
+networks:
+  caddy_proxy:
+    external: true
