@@ -18,7 +18,6 @@ stacks/*/data/
 !karakeep/
 !obsidian-livesync/
 !dawarich/
-!executor/
 !navidrome/
 !music-assistant/
 
@@ -32,7 +31,6 @@ syncthing/*
 karakeep/*
 obsidian-livesync/*
 dawarich/*
-executor/*
 navidrome/*
 music-assistant/*
 !music-assistant/docker-compose.yml
@@ -51,4 +49,3 @@ navidrome/beets/*
 !karakeep/docker-compose.yml
 !obsidian-livesync/docker-compose.yml
 !dawarich/docker-compose.yml
-!executor/docker-compose.yml
