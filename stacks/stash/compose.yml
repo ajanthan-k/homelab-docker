@@ -1,0 +1,30 @@
+services:
+  stash:
+    image: stashapp/stash:latest
+    container_name: stash
+    restart: unless-stopped
+    logging:
+      driver: json-file
+      options:
+        max-file: "10"
+        max-size: 2m
+    environment:
+      TZ: Europe/London
+      STASH_STASH: /data/
+      STASH_GENERATED: /generated/
+      STASH_METADATA: /metadata/
+      STASH_CACHE: /cache/
+      STASH_PORT: 9999
+    volumes:
+      - ./data/config:/root/.stash
+      - ./data/metadata:/metadata
+      - ./data/blobs:/blobs
+      - ./data/cache:/cache
+      - ./data/generated:/generated
+      - /mnt/data/torrents/other:/data/torrents
+      - /mnt/storage/Random/Afreeca:/data/Afreeca
+    networks: [caddy_proxy]
+
+networks:
+  caddy_proxy:
+    external: true

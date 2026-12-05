@@ -14,11 +14,7 @@ stacks/*/data/
 !paperless-ngx/
 !portainer/
 !syncthing/
-!karakeep/
-!obsidian-livesync/
-!dawarich/
 !navidrome/
-!music-assistant/
 
 media/*
 homeassistant/*
@@ -26,12 +22,7 @@ immich-app/*
 paperless-ngx/*
 portainer/*
 syncthing/*
-karakeep/*
-obsidian-livesync/*
-dawarich/*
 navidrome/*
-music-assistant/*
-!music-assistant/docker-compose.yml
 !navidrome/docker-compose.yml
 !navidrome/beets/
 navidrome/beets/*
@@ -43,6 +34,3 @@ navidrome/beets/*
 !paperless-ngx/docker-compose.yml
 !portainer/docker-compose.yml
 !syncthing/docker-compose.yml
-!karakeep/docker-compose.yml
-!obsidian-livesync/docker-compose.yml
-!dawarich/docker-compose.yml

@@ -11,7 +11,7 @@ services:
     networks:
       - default
     volumes:
-      - ./shared:/data
+      - ./data/shared:/data
     healthcheck:
       test: [ "CMD", "redis-cli", "--raw", "incr", "ping" ]
       interval: 10s
@@ -27,14 +27,14 @@ services:
     networks:
       - default
     volumes:
-      - ./db:/var/lib/postgresql/data
-      - ./shared:/var/shared
+      - ./data/postgres:/var/lib/postgresql/data
+      - ./data/shared:/var/shared
     environment:
-      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_USER: postgres
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
-      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_DB: dawarich
     healthcheck:
-      test: [ "CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}" ]
+      test: [ "CMD-SHELL", "pg_isready -U postgres -d dawarich" ]
       interval: 10s
       retries: 5
       start_period: 30s
@@ -52,22 +52,20 @@ services:
     networks:
       - caddy_proxy
       - default
-    ports:
-      - 3003:3000
     volumes:
-      - ./public:/var/app/public
-      - ./watched:/var/app/tmp/imports/watched
-      - ./storage:/var/app/storage
-      - ./db:/dawarich_db_data
+      - ./data/public:/var/app/public
+      - ./data/watched:/var/app/tmp/imports/watched
+      - ./data/storage:/var/app/storage
+      - ./data/postgres:/dawarich_db_data
     environment:
       RAILS_ENV: production
       REDIS_URL: redis://dawarich_redis:6379
       DATABASE_HOST: dawarich_db
       DATABASE_PORT: 5432
-      DATABASE_USERNAME: ${POSTGRES_USER}
+      DATABASE_USERNAME: postgres
       DATABASE_PASSWORD: ${POSTGRES_PASSWORD}
-      DATABASE_NAME: ${POSTGRES_DB}
-      APPLICATION_HOSTS: ${APPLICATION_HOSTS}
+      DATABASE_NAME: dawarich
+      APPLICATION_HOSTS: dawarich.internal.ajanthank.com,localhost,127.0.0.1,::1
       APPLICATION_PROTOCOL: http
       TIME_ZONE: Europe/London
       SECRET_KEY_BASE: ${SECRET_KEY_BASE}
@@ -78,12 +76,10 @@ services:
       SIDEKIQ_EMBEDDED: "true"
       WEB_CONCURRENCY: "0"
       BACKGROUND_PROCESSING_CONCURRENCY: 2
-      # OIDC login via pocket-id (client id/secret in .env). Links to the
-      # existing account by email; never auto-creates users.
-      OIDC_ISSUER: ${OIDC_ISSUER:-}
-      OIDC_CLIENT_ID: ${OIDC_CLIENT_ID:-}
-      OIDC_CLIENT_SECRET: ${OIDC_CLIENT_SECRET:-}
-      OIDC_REDIRECT_URI: ${OIDC_REDIRECT_URI:-}
+      OIDC_ISSUER: https://pocket-id.internal.ajanthank.com
+      OIDC_CLIENT_ID: ${OIDC_CLIENT_ID}
+      OIDC_CLIENT_SECRET: ${OIDC_CLIENT_SECRET}
+      OIDC_REDIRECT_URI: https://dawarich.internal.ajanthank.com/users/auth/openid_connect/callback
       OIDC_PROVIDER_NAME: Pocket ID
       OIDC_PKCE_ENABLED: "true"
       OIDC_AUTO_REGISTER: "false"
@@ -114,5 +110,3 @@ services:
 networks:
   caddy_proxy:
     external: true
-  default:
-    driver: bridge
