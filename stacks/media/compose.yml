@@ -1,94 +1,69 @@
 services:
-
   radarr:
     image: ghcr.io/hotio/radarr:release-7.0.3.10918@sha256:2d53019fa4a9da7aaff372fa477a666eaecf7a1370b2231ccf1db02b8a0ca305
     container_name: radarr
+    networks: [default, caddy_proxy]
     restart: unless-stopped
-    ports:
-      - 7878:7878
     environment:
-      - PUID=${USER_PUID}
-      - PGID=${USER_PGID}
+      - PUID=1000
+      - PGID=1000
       - TZ=Europe/London
       - UMASK=002
     volumes:
-      - /etc/localtime:/etc/localtime:ro
-      - ${DOCKER_PATH}/radarr:/config
-      - ${DATA_PATH}:/data
+      - ./data/radarr:/config
+      - /mnt/data:/data
 
   sonarr:
     image: ghcr.io/hotio/sonarr:nightly-5.0.0.2941@sha256:d2e1dc5e2b774a571937b918dacbba8697e6aac368ebe849d399d95f55f32f94
     container_name: sonarr
+    networks: [default, caddy_proxy]
     restart: unless-stopped
-    ports:
-      - 8989:8989
     environment:
-      - PUID=${USER_PUID}
-      - PGID=${USER_PGID}
+      - PUID=1000
+      - PGID=1000
       - TZ=Europe/London
       - UMASK=002
     volumes:
-      - /etc/localtime:/etc/localtime:ro
-      - ${DOCKER_PATH}/sonarr:/config
-      - ${DATA_PATH}:/data
+      - ./data/sonarr:/config
+      - /mnt/data:/data
 
   bazarr:
     image: ghcr.io/hotio/bazarr:release-1.6.2@sha256:eed786d0e4ef85014c8b9281904c2cc4165f01d2e5f933df5f82bcf3ef6a852d
     container_name: bazarr
+    networks: [default, caddy_proxy]
     restart: unless-stopped
-    ports:
-      - 6767:6767
     environment:
-      - PUID=${USER_PUID}
-      - PGID=${USER_PGID}
+      - PUID=1000
+      - PGID=1000
       - TZ=Europe/London
       - UMASK=002
     volumes:
-      - /etc/localtime:/etc/localtime:ro
-      - ${DOCKER_PATH}/bazarr/:/config
-      - ${DATA_PATH}/media:/data/media
+      - ./data/bazarr:/config
+      - /mnt/data/media:/data/media
 
   prowlarr:
     image: ghcr.io/hotio/prowlarr:release-2.7.0.5723@sha256:e10b98d596cefc8e95daeec1a0868c09acd07e31252e14f62f0dc70db0326812
     container_name: prowlarr
+    networks: [default, caddy_proxy]
     restart: unless-stopped
-    ports:
-      - 9696:9696
     environment:
-      - PUID=${USER_PUID}
-      - PGID=${USER_PGID}
+      - PUID=1000
+      - PGID=1000
       - UMASK=002
       - TZ=Europe/London
     volumes:
-      - ${DOCKER_PATH}/prowlarr:/config:rw
-
-  jellyfin:
-    image: ghcr.io/hotio/jellyfin:release-12.4@sha256:81c911932b8a2c2b2a591349eaafdc0d15aa5eb49df06334b2970add62cd4918
-    container_name: jellyfin
-    restart: unless-stopped
-    ports:
-      - 8096:8096
-    environment:
-      - PUID=${USER_PUID}
-      - PGID=${USER_PGID}
-      - TZ=Europe/London
-      - UMASK=002
-    volumes:
-      - /etc/localtime:/etc/localtime:ro
-      - ${DOCKER_PATH}/jellyfin:/config:rw
-      - ${DATA_PATH}/media:/data/media:rw
-    devices:                                        
-      - /dev/dri:/dev/dri
+      - ./data/prowlarr:/config:rw
 
   seerr:
     image: ghcr.io/seerr-team/seerr:v3.5.2@sha256:aadee014b40e28cf9aa4928bc9d1183a6eb08f8c44d543cddc9efdcb16549be2
     init: true
     container_name: seerr
+    networks: [default, caddy_proxy]
     environment:
       - LOG_LEVEL=debug
       - TZ=Europe/London
     volumes:
-      - ${DOCKER_PATH}/seerr/config:/app/config
+      - ./data/seerr:/app/config
     healthcheck:
       test: wget --no-verbose --tries=1 --spider http://localhost:5055/api/v1/settings/public || exit 1
       start_period: 20s
@@ -100,69 +75,55 @@ services:
   qbittorrent:
     image: ghcr.io/hotio/qbittorrent:release-5.3.1@sha256:084d2389d3db3d045ad057580db5564f682e965d12349d48b7a81ee23eec8564
     container_name: qbittorrent
+    networks: [default, caddy_proxy]
     restart: unless-stopped
     ports:
-      - 8080:8080
       - 50000:50000
     cap_add:
       - NET_ADMIN
-#   devices:                              # Optional, uncomment if you use VPN
-#     - /dev/net/tun:/dev/net/tun         # Optional, uncomment if you use VPN
     sysctls:
       - net.ipv4.conf.all.src_valid_mark=1
     environment:
-      - PUID=${USER_PUID}
-      - PGID=${USER_PGID}
+      - PUID=1000
+      - PGID=1000
       - UMASK=002
       - TZ=Europe/London
       - LIBTORRENT=v1
     volumes:
-      - /etc/localtime:/etc/localtime:ro
-      - ${DOCKER_PATH}/qbittorrent:/config:rw
-      - ${DOCKER_PATH}/qbittorrent/VueTorrent:/app/vuetorrent
-      - ${DATA_PATH}/torrents:/data/torrents:rw
+      - ./data/qbittorrent:/config:rw
+      - ./data/qbittorrent/VueTorrent:/app/vuetorrent
+      - /mnt/data/torrents:/data/torrents:rw
 
   autobrr:
     image: ghcr.io/autobrr/autobrr:v1.92.0@sha256:31e3bddf14c9e9ade98610b3f105626dbc67e99b9574e03f3c3866dac01f5fb4
     container_name: autobrr
+    networks: [default, caddy_proxy]
     restart: unless-stopped
-    ports:
-      - 7474:7474
-    user: ${USER_PUID}:${USER_PGID}
+    user: 1000:1000
     environment:
       - TZ=Europe/London
     volumes:
-      - ${DOCKER_PATH}/autobrr:/config
+      - ./data/autobrr:/config
 
   omegabrr:
     image: ghcr.io/autobrr/omegabrr:v1.16.0@sha256:fe529c331217e0624c505a1aa47d2a089314e8a284d38a621135b848eeef64ad
     container_name: omegabrr
     restart: unless-stopped
-    ports:
-      - 7441:7441
-    user: ${USER_PUID}:${USER_PGID}
+    user: 1000:1000
     volumes:
-      - ${DOCKER_PATH}/omegabrr:/config
+      - ./data/omegabrr:/config
 
   seasonpackarr:
     image: ghcr.io/nuxencs/seasonpackarr:v1.0.0@sha256:27b5dd78d9d9f9d27e6cc52cb151d3fd098ba83f12eee8026a3f9cb8bb4bcf3c
     container_name: seasonpackarr
     restart: unless-stopped
-    user: ${USER_PUID}:${USER_PGID}
-    ports:
-      - 42069:42069
-    # Settings live in ${DOCKER_PATH}/seasonpackarr/config.yaml. v1 refuses to start if
-    # SEASONPACKARR__PARSE_TORRENT_FILE (or other removed v0 env vars) is set.
+    user: 1000:1000
+    # Config is in data/seasonpackarr/config.yaml; v1 refuses to start with old v0 env vars
     volumes:
-      - ${DOCKER_PATH}/seasonpackarr:/config
-      - ${DATA_PATH}/torrents:/data/torrents
+      - ./data/seasonpackarr:/config
+      - /mnt/data/torrents:/data/torrents
 
 networks:
-  default:
-    name: caddy_proxy
+  caddy_proxy:
     external: true
 
-####### Update Containers ##########
-# docker compose pull
-# docker compose up -d --remove-orphans
-# docker image prune

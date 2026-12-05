@@ -1,0 +1,23 @@
+services:
+  jellyfin:
+    image: ghcr.io/hotio/jellyfin:release-12.4@sha256:81c911932b8a2c2b2a591349eaafdc0d15aa5eb49df06334b2970add62cd4918
+    container_name: jellyfin
+    networks: [caddy_proxy]
+    restart: unless-stopped
+    ports:
+      - 8096:8096
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - TZ=Europe/London
+      - UMASK=002
+    volumes:
+      - ./data/jellyfin:/config
+      - /mnt/data/media:/data/media
+    devices:
+      - /dev/dri:/dev/dri
+
+
+networks:
+  caddy_proxy:
+    external: true

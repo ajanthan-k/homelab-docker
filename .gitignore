@@ -8,19 +8,16 @@
 .env
 stacks/*/data/
 
-!media/
 !homeassistant/
 !immich-app/
 !portainer/
 !syncthing/
 
-media/*
 homeassistant/*
 immich-app/*
 portainer/*
 syncthing/*
 
-!media/docker-compose.yml
 !homeassistant/docker-compose.yml
 !immich-app/docker-compose.yml
 !portainer/docker-compose.yml
