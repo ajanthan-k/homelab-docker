@@ -12,7 +12,7 @@ Navidrome library and Home Assistant; see its [deployment notes](../music-assist
 - Tidarr: <https://tidarr.internal.ajanthank.com>
 
 Navidrome and Soulbeet use the same account. The initial username and generated
-password are in `credentials.local.json` (private, mode 600, ignored by Git).
+password are in 1Password (Homelab vault, "navidrome").
 Change the password in Navidrome if desired, then log back into Soulbeet with
 the new password. Update your private password record too.
 
@@ -60,7 +60,7 @@ Importing Spotify history into ListenBrainz does not download the music.
 | beets configuration | `/docker/stacks/navidrome/beets/config.yaml` | `/config/config.yaml` |
 | Tidal completed batches | `/mnt/data/tidal/downloads` | `/music` in Tidarr; `/tidal` in Soulbeet |
 | Tidal work in progress | `/mnt/data/tidal/processing` | `/shared/.processing` in Tidarr |
-| Tidarr config/auth/history | `/docker/stacks/navidrome/tidarr-data` | `/shared` in Tidarr |
+| Tidarr config/auth/history | `/docker/stacks/navidrome/data/tidarr` | `/shared` in Tidarr |
 
 The old `/mnt/storage/Music` collection is untouched and is not mounted in this
 stack. Navidrome's finished-music mount is read-only. All services run
@@ -334,7 +334,7 @@ update needs a new digest in Compose. Keep the full-tier plugins when changing
 the beets config; `BEETS_CONFIG` **replaces**, rather than merges, the image's
 config. slskd must remain at least 0.26 for Soulbeet's batches API.
 
-Back up `secrets.env` (sops), `credentials.local.json`, `config/beets/`, `data/`, `data/soulbeet/`,
+Back up `secrets.env` (sops), `config/beets/`, `data/` (incl. `data/soulbeet/`),
 `data/slskd/`, the Caddyfile, and the music tree including `.beets_library.db`
 files. Include `data/tidarr/` (Tidal tokens/history/config) and `import-tidal`.
 Stop this stack while taking a filesystem copy of SQLite databases (or
