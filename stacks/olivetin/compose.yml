@@ -1,0 +1,13 @@
+services:
+  olivetin:
+    image: jamesread/olivetin
+    container_name: olivetin
+    restart: unless-stopped
+    volumes:
+      - ./config:/config
+      - ./data/ssh:/home/olivetin/.ssh
+    networks: [caddy_proxy]
+
+networks:
+  caddy_proxy:
+    external: true

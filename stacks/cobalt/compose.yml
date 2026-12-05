@@ -1,0 +1,13 @@
+services:
+  cobalt-api:
+    image: ghcr.io/imputnet/cobalt:10
+    container_name: cobalt-api
+    restart: unless-stopped
+    init: true
+    environment:
+      API_URL: https://api.cobalt.internal.ajanthank.com/
+    networks: [caddy_proxy]
+
+networks:
+  caddy_proxy:
+    external: true
