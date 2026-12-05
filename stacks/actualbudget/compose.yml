@@ -1,6 +1,6 @@
 services:
   actual_server:
-    image: docker.io/actualbudget/actual-server:latest-alpine
+    image: docker.io/actualbudget/actual-server:latest-alpine@sha256:a846c0e2696fb80ef7778def4997bdc906a85356148d4a38f62293b16d01b8bd
     container_name: actual_server
     restart: unless-stopped
     profiles: [stopped]   # kept for its data; start with: docker compose --profile stopped up -d
