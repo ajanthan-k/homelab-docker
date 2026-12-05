@@ -1,0 +1,31 @@
+services:
+  cli-proxy-api:
+    image: eceasy/cli-proxy-api:latest@sha256:b7cf456bf6ef7f6489f18144e7cc166dbb8b2e5f46d6ee8881a321aaea563730
+    container_name: cli-proxy-api
+    restart: unless-stopped
+    ports:
+      - 127.0.0.1:8317:8317
+    volumes:
+      - ./data/config.yaml:/CLIProxyAPI/config.yaml
+      - ./data/auth:/root/.cli-proxy-api
+      - ./data/plugins:/CLIProxyAPI/plugins
+    networks: [default, caddy_proxy]
+
+  bifrost:
+    image: maximhq/bifrost:latest@sha256:d0b4708ace1aa175766f94afa715fd9bba3a1b56c1dc2afff15a21edf3ae4e2a
+    container_name: bifrost
+    restart: unless-stopped
+    depends_on: [cli-proxy-api]
+    environment:
+      APP_HOST: 0.0.0.0
+      APP_PORT: "8080"
+      LOG_LEVEL: info
+      LOG_STYLE: json
+      CLIPROXY_API_KEY: ${CLIPROXY_API_KEY}
+    volumes:
+      - ./data/bifrost:/app/data
+    networks: [default, caddy_proxy]
+
+networks:
+  caddy_proxy:
+    external: true
