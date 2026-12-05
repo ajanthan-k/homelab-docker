@@ -1,0 +1,54 @@
+---
+providers:
+  openweathermap: openweathermapapikey
+  weatherapi: weatherapiapikey
+quicklaunch:
+  searchDescriptions: true
+background:
+  image: /images/wallpaper1.png
+  opacity: 30
+theme: dark
+color: neutral
+cardBlur: xl
+layout:
+  Monitoring:
+    tab: Home
+    style: row
+    columns: 2
+  Home & personal:
+    tab: Home
+    style: row
+    columns: 2
+    useEqualHeights: true
+  Admin:
+    tab: Home
+    style: row
+    columns: 2
+    useEqualHeights: true
+  Utilities:
+    tab: Home
+    style: row
+    columns: 2
+    useEqualHeights: true
+  Media Calendar:
+    tab: Media
+    columns: 1
+    style: row
+  Watch:
+    tab: Media
+  Library managers:
+    tab: Media
+  Torrents:
+    tab: Media
+  Music:
+    tab: Media
+    style: row
+    columns: 2
+  Network:
+    tab: Home
+    style: row
+    columns: 2
+  Links:
+    tab: Media
+  Reference:
+    tab: Media

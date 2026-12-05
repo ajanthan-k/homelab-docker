@@ -1,0 +1,25 @@
+---
+- Network:
+  - UniFi Network:
+    - icon: unifi.png
+      href: https://192.168.50.1/network
+  - Printer:
+    - abbr: BR
+      href: http://192.168.50.30/
+- Links:
+  - Avistaz:
+    - abbr: AV
+      href: https://avistaz.to/
+  - Dramaday:
+    - abbr: DD
+      href: https://dramaday.me/
+- Reference:
+  - TRaSH guides:
+    - abbr: TR
+      href: https://trash-guides.info/
+  - Servarr wiki:
+    - abbr: SW
+      href: https://wiki.servarr.com/
+  - Homepage docs:
+    - abbr: HP
+      href: https://gethomepage.dev/

@@ -1,0 +1,22 @@
+---
+# For configuration options and examples, please see:
+# https://gethomepage.dev/en/configs/widgets
+
+- datetime:
+    text_size: l
+    locale: gb
+    format:
+        dateStyle: short
+        timeStyle: short
+        hour12: true
+
+- resources:
+    label: system
+    cpu: true
+    memory: true
+
+- resources:
+    label: storage
+    disk:
+        - /
+        - /mnt/data

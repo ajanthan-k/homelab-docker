@@ -1,0 +1,18 @@
+services:
+  homepage:
+    image: ghcr.io/gethomepage/homepage:v2.9.1@sha256:62d91aa40aaa6ce04facb0d378d683f0b1e1b55c5d529153ecf589d87e5fd35e
+    container_name: homepage
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      HOMEPAGE_ALLOWED_HOSTS: internal.ajanthank.com
+    volumes:
+      - ./config:/app/config
+      - ./config/images:/app/public/images
+      - /mnt/data:/mnt/data:ro
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+    networks: [caddy_proxy]
+
+networks:
+  caddy_proxy:
+    external: true
