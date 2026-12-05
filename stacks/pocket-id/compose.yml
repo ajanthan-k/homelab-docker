@@ -1,0 +1,24 @@
+services:
+  pocket-id:
+    image: ghcr.io/pocket-id/pocket-id:v2
+    container_name: pocket-id
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      APP_URL: https://pocket-id.internal.ajanthank.com
+      TRUST_PROXY: "true"
+      PUID: 1000
+      PGID: 1000
+    volumes:
+      - ./data/pocket-id:/app/data
+    healthcheck:
+      test: ["CMD", "/app/pocket-id", "healthcheck"]
+      interval: 1m30s
+      timeout: 5s
+      retries: 2
+      start_period: 10s
+    networks: [caddy_proxy]
+
+networks:
+  caddy_proxy:
+    external: true

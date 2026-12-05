@@ -1,0 +1,27 @@
+services:
+  executor:
+    image: ghcr.io/usefulsoftwareco/executor-selfhost:2.0.0-beta.37@sha256:23b1f96c4098b48ec8bdf71da76bcd6c656ea7c2d390d96287d82442c39d7230
+    container_name: executor-v2
+    restart: unless-stopped
+    stop_grace_period: 60s
+    mem_limit: 1g
+    memswap_limit: 1g
+    # Host network to reach the local-only HA-MCP server
+    network_mode: host
+    env_file: .env
+    environment:
+      HOST: 172.22.0.1
+      PORT: "4400"
+      BETTER_AUTH_URL: https://mcp.internal.ajanthank.com
+      SSO_DISCOVERY_URL: https://pocket-id.internal.ajanthank.com/.well-known/openid-configuration
+      SSO_ALLOWED_DOMAINS: gmail.com
+      EXECUTOR_APPS_ALLOW_PRIVATE_FETCH: "true"
+      EXECUTOR_APP_WORKERS: "2"
+      EXECUTOR_APP_WORKER_IDLE_SECONDS: "60"
+      # Deliberately closed port: disables traces, logs still go to docker
+      OTEL_EXPORTER_OTLP_LOGS_ENDPOINT: http://127.0.0.1:9/v1/logs
+    volumes:
+      - ./data/executor:/app/data
+    # Image probes 127.0.0.1, but it listens on HOST
+    healthcheck:
+      disable: true

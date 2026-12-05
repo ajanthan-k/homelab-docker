@@ -1,0 +1,18 @@
+services:
+  vaultwarden:
+    image: vaultwarden/server:latest
+    container_name: vaultwarden
+    restart: unless-stopped
+    profiles: [stopped]
+    environment:
+      TZ: Europe/London
+      SIGNUPS_ALLOWED: "true"
+      WEBSOCKET_ENABLED: "true"
+      DOMAIN: https://vault.ajanthank.com
+    volumes:
+      - ./data/vaultwarden:/data
+    networks: [caddy_proxy]
+
+networks:
+  caddy_proxy:
+    external: true

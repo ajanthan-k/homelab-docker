@@ -38,6 +38,11 @@
         local name=$1 restart=${2:-} dir=$ROOT/stacks/$1
         log "Deploying $name"
         decrypt "$dir" || { log "ERROR: decrypt failed for $name"; return 1; }
+        # Every service behind a profile (e.g. `stopped`): nothing to start.
+        if [[ -z $(docker compose -f "$dir/compose.yml" -p "$name" config --services 2>/dev/null) ]]; then
+            log "$name has no active services, skipping"
+            return 0
+        fi
         docker compose -f "$dir/compose.yml" -p "$name" up -d --quiet-pull --remove-orphans \
             || { log "ERROR: up failed for $name"; return 1; }
         if [[ $restart ]]; then
