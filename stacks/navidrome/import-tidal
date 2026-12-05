@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+# Import completed Tidarr batches using the shared full beets installation.
+set -euo pipefail
+cd -- "$(dirname -- "${BASH_SOURCE[0]}")"
+
+# This lock prevents concurrent copies of the helper; avoid a simultaneous
+# Soulbeet-managed import, which does not share this lock.
+exec 9>.tidal-import.lock
+flock -n 9 || { echo 'Another Tidal import is running.' >&2; exit 1; }
+tty_options=()
+if [[ ! -t 0 || ! -t 1 ]]; then tty_options=(-T); fi
+
+docker compose exec "${tty_options[@]}" soulbeet \
+  /usr/bin/python3 /config/import_tidal.py "$@"
+echo 'Beets finished; review any skipped items above. Navidrome scans every five minutes or from its UI.'

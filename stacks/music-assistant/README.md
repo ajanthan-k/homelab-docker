@@ -11,10 +11,9 @@ controls Music Assistant through its built-in integration.
 - Player audio streams: `http://192.168.50.50:8097` (LAN HTTP, independently of Caddy)
 
 Username is `ajanthan`; the initial password matches the existing
-Navidrome/Soulbeet login. The private initial record is
-`credentials.local.json` (mode 600, ignored by Git). If changing a password,
-update the private record as well. Tokens and provider passwords live in
-Music Assistant's private `data/` directory; do not commit it.
+Navidrome/Soulbeet login. It's stored in 1Password (Homelab vault,
+"music-assistant"). If changing a password, update 1Password as well. Tokens and provider passwords live in
+Music Assistant's private `data/music-assistant/` directory; do not commit it.
 
 The HTTPS frontend uses Caddy. Speaker streams and Home Assistant use the local
 server address, so players do not need HTTPS support or access to the proxy.

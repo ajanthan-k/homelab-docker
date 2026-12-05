@@ -14,7 +14,6 @@ stacks/*/data/
 !paperless-ngx/
 !portainer/
 !syncthing/
-!navidrome/
 
 media/*
 homeassistant/*
@@ -22,11 +21,6 @@ immich-app/*
 paperless-ngx/*
 portainer/*
 syncthing/*
-navidrome/*
-!navidrome/docker-compose.yml
-!navidrome/beets/
-navidrome/beets/*
-!navidrome/beets/config.yaml
 
 !media/docker-compose.yml
 !homeassistant/docker-compose.yml
