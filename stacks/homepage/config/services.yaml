@@ -1,0 +1,311 @@
+---
+- Monitoring:
+  - HP server:
+      icon: beszel.png
+      href: https://beszel.internal.ajanthank.com
+      widget:
+        type: beszel
+        url: https://beszel.internal.ajanthank.com
+        username: ajanthankanagasabapathy@gmail.com
+        password: '{{HOMEPAGE_VAR_HP_SERVER_PASSWORD}}'
+        version: 2
+        systemId: hp-server
+        fields:
+        - cpu
+        - memory
+        - disk
+  - Dell Proxmox:
+      icon: beszel.png
+      href: https://beszel.internal.ajanthank.com
+      widget:
+        type: beszel
+        url: https://beszel.internal.ajanthank.com
+        username: ajanthankanagasabapathy@gmail.com
+        password: '{{HOMEPAGE_VAR_DELL_PROXMOX_PASSWORD}}'
+        version: 2
+        systemId: dell-proxmox
+        fields:
+        - cpu
+        - memory
+        - disk
+- Home & personal:
+  - Home Assistant:
+      icon: home-assistant.png
+      href: https://homeassistant.internal.ajanthank.com
+      description: Smart home
+      server: local
+      container: homeassistant
+  - Paperless:
+      icon: paperless-ngx.png
+      href: https://paperless.internal.ajanthank.com
+      description: Document manager
+      server: local
+      container: paperless-ngx
+  - Immich:
+      icon: immich.png
+      href: https://immich.internal.ajanthank.com
+      description: Photo backup
+      server: local
+      container: immich_server
+      widget:
+        type: immich
+        url: http://immich_server:2283
+        key: '{{HOMEPAGE_VAR_IMMICH_KEY}}'
+        fields:
+        - photos
+        - videos
+        version: 2
+  - Karakeep:
+      icon: karakeep.png
+      href: https://karakeep.internal.ajanthank.com
+      server: local
+      container: karakeep-app
+      widget:
+        type: karakeep
+        url: https://karakeep.internal.ajanthank.com
+        key: '{{HOMEPAGE_VAR_KARAKEEP_KEY}}'
+        fields:
+        - bookmarks
+      description: Saved links & reading
+  - Dawarich:
+      icon: dawarich.png
+      href: https://dawarich.internal.ajanthank.com
+      description: Location history
+      server: local
+      container: dawarich_app
+- Utilities:
+  - OliveTin:
+      icon: olivetin.png
+      href: https://olivetin.internal.ajanthank.com
+      description: Homelab actions
+      server: local
+      container: olivetin
+  - BentoPDF:
+      icon: bentopdf.png
+      href: https://bentopdf.internal.ajanthank.com
+      server: local
+      container: bentopdf
+  - ChangeDetection:
+      icon: changedetection.png
+      href: https://changedetection.internal.ajanthank.com
+      server: local
+      container: changedetection
+      widget:
+        type: changedetectionio
+        url: https://changedetection.internal.ajanthank.com
+        key: '{{HOMEPAGE_VAR_CHANGEDETECTION_KEY}}'
+- Admin:
+  - Portainer:
+      icon: portainer.png
+      href: https://portainer.internal.ajanthank.com
+      description: Container manager
+      server: local
+      container: portainer
+      widget:
+        type: portainer
+        url: https://portainer:9443
+        env: 2
+        key: '{{HOMEPAGE_VAR_PORTAINER_KEY}}'
+  - Synology:
+      icon: synology-dsm.png
+      href: https://nas.internal.ajanthank.com
+      description: Disk station manager
+      widget:
+        type: diskstation
+        url: https://192.168.50.8:5001
+        username: ajanthan
+        password: '{{HOMEPAGE_VAR_SYNOLOGY_PASSWORD}}'
+        volume: volume_1
+        fields:
+        - volumeAvailable
+        - resources.cpu
+        - resources.mem
+  - Proxmox:
+      icon: proxmox.png
+      href: https://proxmox.internal.ajanthank.com
+      description: Virtual machines & containers
+  - Pocket ID:
+      icon: pocket-id.png
+      href: https://pocket-id.internal.ajanthank.com
+      description: Passkey sign-in
+      server: local
+      container: pocket-id
+  - Adguard:
+      icon: adguard-home.png
+      description: DNS Adblocker
+      href: https://dns.internal.ajanthank.com
+      widget:
+        type: adguard
+        url: http://192.168.50.2
+        username: admin
+        password: '{{HOMEPAGE_VAR_ADGUARD_PASSWORD}}'
+  - Caddy:
+      icon: caddy.png
+      description: Reverse proxy
+      server: local
+      container: caddy
+      widget:
+        type: caddy
+        url: http://caddy:2019
+- Media Calendar:
+  - Releases:
+      widget:
+        type: calendar
+        view: agenda
+        maxEvents: 6
+        integrations:
+        - type: sonarr
+          service_group: Library managers
+          service_name: Sonarr
+        - type: radarr
+          service_group: Library managers
+          service_name: Radarr
+- Watch:
+  - Jellyfin:
+      icon: jellyfin.png
+      href: https://jellyfin.internal.ajanthank.com
+      description: Media server
+      server: local
+      container: jellyfin
+      widget:
+        type: jellyfin
+        url: http://jellyfin:8096
+        version: 2
+        key: '{{HOMEPAGE_VAR_JELLYFIN_KEY}}'
+        enableBlocks: true
+        enableNowPlaying: true
+  - Seerr:
+      icon: seerr.png
+      href: https://seerr.internal.ajanthank.com
+      description: Request films & TV
+      server: local
+      container: seerr
+      widget:
+        type: seerr
+        url: http://seerr:5055
+        key: '{{HOMEPAGE_VAR_SEERR_KEY}}'
+        fields:
+        - pending
+        - approved
+  - Stash:
+      icon: stash.png
+      href: https://stash.internal.ajanthank.com
+      description: Media player
+      server: local
+      container: stash
+- Library managers:
+  - Sonarr:
+      icon: sonarr.png
+      href: https://sonarr.internal.ajanthank.com
+      description: TV manager
+      server: local
+      container: sonarr
+      widget:
+        type: sonarr
+        fields:
+        - wanted
+        - queued
+        - series
+        url: http://sonarr:8989
+        key: '{{HOMEPAGE_VAR_SONARR_KEY}}'
+  - Radarr:
+      icon: radarr.png
+      href: https://radarr.internal.ajanthank.com
+      description: Movie manager
+      server: local
+      container: radarr
+      widget:
+        type: radarr
+        fields:
+        - wanted
+        - queued
+        - movies
+        url: http://radarr:7878
+        key: '{{HOMEPAGE_VAR_RADARR_KEY}}'
+  - Prowlarr:
+      icon: prowlarr.png
+      href: https://prowlarr.internal.ajanthank.com
+      description: Indexer manager
+      server: local
+      container: prowlarr
+      widget:
+        type: prowlarr
+        url: http://prowlarr:9696
+        key: '{{HOMEPAGE_VAR_PROWLARR_KEY}}'
+- Torrents:
+  - qBittorrent:
+      icon: qbittorrent.png
+      href: https://qbittorrent.internal.ajanthank.com
+      description: Torrent client
+      server: local
+      container: qbittorrent
+      widget:
+        type: qbittorrent
+        url: http://qbittorrent:8080
+        username: admin
+        password: '{{HOMEPAGE_VAR_QBITTORRENT_PASSWORD}}'
+        fields:
+        - leech
+        - download
+        - seed
+        - upload
+  - qui:
+      icon: qui.png
+      href: https://qui.internal.ajanthank.com
+      description: Torrent management
+      server: local
+      container: qui
+  - autobrr:
+      icon: autobrr.png
+      href: https://autobrr.internal.ajanthank.com
+      description: Torrent automation
+      server: local
+      container: autobrr
+      widget:
+        type: autobrr
+        url: http://autobrr:7474
+        key: '{{HOMEPAGE_VAR_AUTOBRR_KEY}}'
+        fields:
+        - approvedPushes
+        - rejectedPushes
+        - filters
+        - indexers
+- Music:
+  - Navidrome:
+      icon: navidrome.png
+      href: https://navidrome.internal.ajanthank.com
+      description: Music library & streaming
+      server: local
+      container: navidrome
+      widget:
+        type: navidrome
+        url: http://navidrome:4533
+        user: ajanthan
+        token: '{{HOMEPAGE_VAR_NAVIDROME_TOKEN}}'
+        salt: 394c7211b112cde89a566ca51fce9cfa
+  - slskd:
+      icon: slskd.png
+      href: https://slskd.internal.ajanthank.com
+      description: Soulseek downloads
+      server: local
+      container: slskd
+      widget:
+        type: slskd
+        url: http://slskd:5030
+        key: '{{HOMEPAGE_VAR_SLSKD_KEY}}'
+        fields:
+        - slskStatus
+        - downloads
+        - uploads
+  - Soulbeet:
+      icon: /images/soulbeet.svg
+      href: https://soulbeet.internal.ajanthank.com
+      description: Music discovery & tagging
+      server: local
+      container: soulbeet
+  - Tidarr:
+      icon: tidal.png
+      href: https://tidarr.internal.ajanthank.com
+      description: Tidal FLAC downloads
+      server: local
+      container: tidarr
