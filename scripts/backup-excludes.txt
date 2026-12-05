@@ -28,3 +28,6 @@
 # Logs
 *.log
 *.log.[0-9]*
+
+# Repo history lives on GitHub
+/docker/.git
