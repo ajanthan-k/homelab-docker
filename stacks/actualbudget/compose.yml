@@ -1,0 +1,13 @@
+services:
+  actual_server:
+    image: docker.io/actualbudget/actual-server:latest-alpine
+    container_name: actual_server
+    restart: unless-stopped
+    profiles: [stopped]   # kept for its data; start with: docker compose --profile stopped up -d
+    volumes:
+      - ./data/actual:/data
+    networks: [caddy_proxy]
+
+networks:
+  caddy_proxy:
+    external: true
