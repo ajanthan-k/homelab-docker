@@ -1,0 +1,3 @@
+creation_rules:
+  - path_regex: (secrets\.env|\.sops\.ya?ml)$
+    age: age175v5t87d2lues0lnc9qwqtedkexd0w03gcy3plnvf5vaxgv6gffsylhqly

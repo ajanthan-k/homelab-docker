@@ -1,0 +1,30 @@
+# Not worth backing up: regenerable, or covered by db-dump/.
+# Patterns are matched against absolute paths.
+
+# Postgres data dirs (restored from db-dump/*.sql.gz instead)
+/docker/stacks/*/data/postgres
+/docker/immich-app/postgres_data
+/docker/paperless-ngx/pgdata
+/docker/dawarich/db
+
+# Caches / regenerable
+/docker/stacks/immich/data/model-cache
+/docker/immich-app/Immich-Cache
+/docker/stacks/jellyfin/data/jellyfin/cache
+/docker/stacks/jellyfin/data/jellyfin/transcodes
+/docker/jellyfin/cache
+/docker/jellyfin/transcodes
+/docker/stacks/stash/data/cache
+/docker/stacks/stash/data/generated
+/docker/stash/cache
+/docker/stash/generated
+/docker/stacks/karakeep/data/meilisearch
+/docker/karakeep/meilisearch
+
+# Not needed
+/docker/stacks/cli-proxy-api/data/bifrost
+/docker/cli-proxy-api/bifrost-data
+
+# Logs
+*.log
+*.log.[0-9]*
