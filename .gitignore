@@ -1,6 +1,5 @@
 /*
 !.gitignore
-!docker_cd.sh
 !.sops.yaml
 !scripts/
 
