@@ -12,7 +12,7 @@ services:
       TZ: Europe/London
       LOG_LEVEL: info
     volumes:
-      - ./data:/data
+      - ./data/music-assistant:/data
     # Navidrome supplies the library through Open Subsonic; no music mount needed.
     healthcheck:
       test: [CMD, python3, -c, "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8095/info', timeout=4).close()"]
