@@ -11,20 +11,17 @@ stacks/*/data/
 !media/
 !homeassistant/
 !immich-app/
-!paperless-ngx/
 !portainer/
 !syncthing/
 
 media/*
 homeassistant/*
 immich-app/*
-paperless-ngx/*
 portainer/*
 syncthing/*
 
 !media/docker-compose.yml
 !homeassistant/docker-compose.yml
 !immich-app/docker-compose.yml
-!paperless-ngx/docker-compose.yml
 !portainer/docker-compose.yml
 !syncthing/docker-compose.yml
