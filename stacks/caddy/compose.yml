@@ -1,0 +1,24 @@
+services:
+  caddy:
+    image: docker.io/technoguyfication/caddy-cloudflare:latest@sha256:ed8add5474d91ab198006698a6e048645b93b9e37855fef18e7c35953a9d8c53
+    container_name: caddy
+    restart: unless-stopped
+    ports:
+      - 192.168.50.50:80:80
+      - 192.168.50.50:443:443
+      - 192.168.50.50:443:443/udp
+    environment:
+      MY_DOMAIN: ${MY_DOMAIN}
+      CLOUDFLARE_API_TOKEN: ${CLOUDFLARE_API_TOKEN}
+      ACME_AGREE: "true"
+    extra_hosts:
+      - host.docker.internal:172.22.0.1   # not host-gateway: executor only binds 172.22.0.1
+    volumes:
+      - ./config:/etc/caddy
+      - ./data/data:/data
+      - ./data/config:/config
+    networks: [caddy_proxy]
+
+networks:
+  caddy_proxy:
+    external: true

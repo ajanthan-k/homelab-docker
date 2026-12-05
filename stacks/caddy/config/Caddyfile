@@ -1,0 +1,244 @@
+{
+	acme_dns cloudflare {$CLOUDFLARE_API_TOKEN}
+	admin 0.0.0.0:2019
+}
+
+# ---------------------------------------------------------------------------
+# Wildcard certificate
+# ---------------------------------------------------------------------------
+
+*.{$MY_DOMAIN} {
+	tls {
+		dns cloudflare {$CLOUDFLARE_API_TOKEN}
+	}
+
+	# Reject any subdomain without its own site block below.
+	abort
+}
+
+# ---------------------------------------------------------------------------
+# Homepage
+# ---------------------------------------------------------------------------
+
+{$MY_DOMAIN} {
+	reverse_proxy homepage:3000
+}
+
+# ---------------------------------------------------------------------------
+# Infrastructure and network management
+# ---------------------------------------------------------------------------
+
+proxmox.{$MY_DOMAIN} {
+	reverse_proxy 192.168.50.51:8006 {
+		transport http {
+			tls_insecure_skip_verify
+		}
+	}
+}
+
+nas.{$MY_DOMAIN} {
+	reverse_proxy 192.168.50.8:5001 {
+		transport http {
+			tls_insecure_skip_verify
+		}
+	}
+}
+
+dns.{$MY_DOMAIN} {
+	reverse_proxy 192.168.50.2
+}
+
+portainer.{$MY_DOMAIN} {
+	reverse_proxy portainer:9000
+}
+
+beszel.{$MY_DOMAIN} {
+	reverse_proxy 192.168.50.39:8090
+}
+
+# ---------------------------------------------------------------------------
+# Authentication and secrets
+# ---------------------------------------------------------------------------
+
+pocket-id.{$MY_DOMAIN} {
+	reverse_proxy pocket-id:1411
+}
+
+mcp.{$MY_DOMAIN} {
+	reverse_proxy host.docker.internal:4400 {
+		health_uri /health
+		health_interval 30s
+		health_timeout 5s
+	}
+}
+
+vault.{$MY_DOMAIN} {
+	encode zstd gzip
+
+	header {
+		Strict-Transport-Security "max-age=31536000;"
+		X-XSS-Protection "0"
+		X-Frame-Options "DENY"
+		X-Robots-Tag "noindex, nofollow"
+		X-Content-Type-Options "nosniff"
+		-Server
+	}
+
+	reverse_proxy vaultwarden:80 {
+		header_up X-Real-IP {remote_host}
+	}
+}
+
+# ---------------------------------------------------------------------------
+# Home automation
+# ---------------------------------------------------------------------------
+
+homeassistant.{$MY_DOMAIN} {
+	reverse_proxy host.docker.internal:8123
+}
+
+olivetin.{$MY_DOMAIN} {
+	reverse_proxy olivetin:1337
+}
+
+# ---------------------------------------------------------------------------
+# AI and model services
+# ---------------------------------------------------------------------------
+
+llm.{$MY_DOMAIN} {
+	reverse_proxy cli-proxy-api:8317
+}
+
+bifrost.{$MY_DOMAIN} {
+	reverse_proxy bifrost:8080
+}
+
+# ---------------------------------------------------------------------------
+# Media streaming and management
+# ---------------------------------------------------------------------------
+
+navidrome.{$MY_DOMAIN} {
+	reverse_proxy navidrome:4533
+}
+
+music-assistant.{$MY_DOMAIN} {
+	reverse_proxy host.docker.internal:8095
+}
+
+soulbeet.{$MY_DOMAIN} {
+	reverse_proxy soulbeet:9765
+}
+
+slskd.{$MY_DOMAIN} {
+	reverse_proxy slskd:5030
+}
+
+tidarr.{$MY_DOMAIN} {
+	reverse_proxy tidarr:8484
+}
+
+jellyfin.{$MY_DOMAIN} {
+	reverse_proxy jellyfin:8096
+}
+
+seerr.{$MY_DOMAIN} {
+	reverse_proxy seerr:5055
+}
+
+sonarr.{$MY_DOMAIN} {
+	reverse_proxy sonarr:8989
+}
+
+radarr.{$MY_DOMAIN} {
+	reverse_proxy radarr:7878
+}
+
+bazarr.{$MY_DOMAIN} {
+	reverse_proxy bazarr:6767
+}
+
+prowlarr.{$MY_DOMAIN} {
+	reverse_proxy prowlarr:9696
+}
+
+qbittorrent.{$MY_DOMAIN} {
+	reverse_proxy qbittorrent:8080
+}
+
+qui.{$MY_DOMAIN} {
+	reverse_proxy qui:7476
+}
+
+autobrr.{$MY_DOMAIN} {
+	reverse_proxy autobrr:7474
+}
+
+stash.{$MY_DOMAIN} {
+	reverse_proxy stash:9999
+}
+
+# ---------------------------------------------------------------------------
+# Documents, notes, and knowledge management
+# ---------------------------------------------------------------------------
+
+paperless.{$MY_DOMAIN} {
+	reverse_proxy paperless-ngx:8000
+}
+
+bentopdf.{$MY_DOMAIN} {
+	reverse_proxy bentopdf:8080
+}
+
+karakeep.{$MY_DOMAIN} {
+	reverse_proxy karakeep-app:3000
+}
+
+obsidian.{$MY_DOMAIN} {
+	reverse_proxy couchdb-obsidian-livesync:5984
+}
+
+# ---------------------------------------------------------------------------
+# Photos and location
+# ---------------------------------------------------------------------------
+
+immich.{$MY_DOMAIN} {
+	reverse_proxy immich_server:2283
+}
+
+dawarich.{$MY_DOMAIN} {
+	encode gzip zstd
+	reverse_proxy dawarich_app:3000
+}
+
+
+# ---------------------------------------------------------------------------
+# Utilities
+# ---------------------------------------------------------------------------
+
+
+changedetection.{$MY_DOMAIN} {
+	reverse_proxy changedetection:5000
+}
+
+# ---------------------------------------------------------------------------
+# Finance
+# ---------------------------------------------------------------------------
+
+budget.{$MY_DOMAIN} {
+	encode gzip zstd
+	reverse_proxy actual_server:5006
+}
+
+# ---------------------------------------------------------------------------
+# Game servers
+# ---------------------------------------------------------------------------
+
+crafty.{$MY_DOMAIN} {
+	reverse_proxy https://192.168.50.196:8443 {
+		transport http {
+			tls_insecure_skip_verify
+		}
+
+		header_up Host {host}
+	}
+}

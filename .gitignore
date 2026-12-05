@@ -2,9 +2,13 @@
 !.gitignore
 !.sops.yaml
 !scripts/
+!stacks/
+
+# Generated / runtime, never committed
+.env
+stacks/*/data/
 
 !media/
-!caddy/
 !homeassistant/
 !homepage/
 !immich-app/
@@ -19,7 +23,6 @@
 !music-assistant/
 
 media/*
-caddy/*
 homeassistant/*
 homepage/*
 immich-app/*
@@ -39,7 +42,6 @@ navidrome/beets/*
 !navidrome/beets/config.yaml
 
 !media/docker-compose.yml
-!caddy/docker-compose.yml
 !homeassistant/docker-compose.yml
 !homepage/docker-compose.yml
 !immich-app/docker-compose.yml
