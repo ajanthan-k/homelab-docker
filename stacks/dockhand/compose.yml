@@ -9,6 +9,8 @@ services:
       PUID: 1000
       PGID: 1000
       ORIGIN: https://dockhand.internal.ajanthank.com
+      DISABLE_LOCAL_LOGIN: "true"
+      OIDC_AUTOLOGIN: "true"
       EXTRA_STACK_ROOTS: /docker/stacks
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock
