@@ -42,7 +42,7 @@ services:
       - /mnt/data/media:/data/media
 
   prowlarr:
-    image: ghcr.io/hotio/prowlarr:release-2.7.0.5723@sha256:e10b98d596cefc8e95daeec1a0868c09acd07e31252e14f62f0dc70db0326812
+    image: ghcr.io/hotio/prowlarr:release-3.1.0.5799@sha256:190985b11039b62dfb22d20acd012bedf7aa0a2bbf363e58c3bd570b55c17442
     container_name: prowlarr
     networks: [default, caddy_proxy]
     restart: unless-stopped
