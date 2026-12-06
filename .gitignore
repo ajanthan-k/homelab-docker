@@ -9,16 +9,13 @@
 stacks/*/data/
 
 !homeassistant/
-!immich-app/
 !portainer/
 !syncthing/
 
 homeassistant/*
-immich-app/*
 portainer/*
 syncthing/*
 
 !homeassistant/docker-compose.yml
-!immich-app/docker-compose.yml
 !portainer/docker-compose.yml
 !syncthing/docker-compose.yml

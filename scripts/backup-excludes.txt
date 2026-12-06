@@ -3,13 +3,13 @@
 
 # Postgres data dirs (restored from db-dump/*.sql.gz instead)
 /docker/stacks/*/data/postgres
-/docker/immich-app/postgres_data
+
 /docker/paperless-ngx/pgdata
 /docker/dawarich/db
 
 # Caches / regenerable
 /docker/stacks/immich/data/model-cache
-/docker/immich-app/Immich-Cache
+
 /docker/stacks/jellyfin/data/jellyfin/cache
 /docker/stacks/jellyfin/data/jellyfin/transcodes
 /docker/jellyfin/cache
