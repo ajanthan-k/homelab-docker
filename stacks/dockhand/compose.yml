@@ -1,0 +1,21 @@
+services:
+  dockhand:
+    image: fnsys/dockhand:v1.0.60@sha256:b8aed678af7563680d561db297fe513857c9adc263cc39e373c3434f0d1532e2
+    container_name: dockhand
+    restart: unless-stopped
+    group_add:
+      - "999"
+    environment:
+      PUID: 1000
+      PGID: 1000
+      ORIGIN: https://dockhand.internal.ajanthank.com
+      EXTRA_STACK_ROOTS: /docker/stacks
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - ./data/dockhand:/app/data
+      - /docker/stacks:/docker/stacks:ro
+    networks: [caddy_proxy]
+
+networks:
+  caddy_proxy:
+    external: true

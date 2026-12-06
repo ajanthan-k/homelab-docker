@@ -52,6 +52,10 @@ portainer.{$MY_DOMAIN} {
 	reverse_proxy portainer:9000
 }
 
+dockhand.{$MY_DOMAIN} {
+	reverse_proxy dockhand:3000
+}
+
 beszel.{$MY_DOMAIN} {
 	reverse_proxy 192.168.50.39:8090
 }

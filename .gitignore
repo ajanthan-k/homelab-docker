@@ -2,17 +2,16 @@
 !.gitignore
 !.sops.yaml
 !scripts/
+!README.md
+!renovate.json5
 !stacks/
 
-# Generated / runtime, never committed
 .env
 stacks/*/data/
 
 !portainer/
-!syncthing/
 
 portainer/*
-syncthing/*
 
 !portainer/docker-compose.yml
-!syncthing/docker-compose.yml
+
