@@ -8,14 +8,11 @@
 .env
 stacks/*/data/
 
-!homeassistant/
 !portainer/
 !syncthing/
 
-homeassistant/*
 portainer/*
 syncthing/*
 
-!homeassistant/docker-compose.yml
 !portainer/docker-compose.yml
 !syncthing/docker-compose.yml

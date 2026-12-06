@@ -6,6 +6,6 @@ services:
     stop_grace_period: 60s
     network_mode: host
     environment:
-      - TZ=Europe/London
+      TZ: Europe/London
     volumes:
-      - ./config:/config
+      - ./data/homeassistant:/config
