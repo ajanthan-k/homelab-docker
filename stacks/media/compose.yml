@@ -14,7 +14,7 @@ services:
       - /mnt/data:/data
 
   sonarr:
-    image: ghcr.io/hotio/sonarr:nightly-5.0.0.2941@sha256:d2e1dc5e2b774a571937b918dacbba8697e6aac368ebe849d399d95f55f32f94
+    image: ghcr.io/hotio/sonarr:nightly-5.0.0.3119@sha256:f967bac1d492abed986b08a0b948e67120fc3843b92478a4ce2148aece224c9a
     container_name: sonarr
     networks: [default, caddy_proxy]
     restart: unless-stopped
