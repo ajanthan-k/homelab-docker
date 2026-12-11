@@ -1,6 +1,6 @@
 services:
   changedetection:
-    image: ghcr.io/dgtlmoon/changedetection.io:latest
+    image: ghcr.io/dgtlmoon/changedetection.io:latest@sha256:0f930879aec40b9b9d1d39b07136962393972c434f6b10b9e25046103c522480
     container_name: changedetection
     hostname: changedetection
     restart: unless-stopped
@@ -12,7 +12,7 @@ services:
     networks: [default, caddy_proxy]
 
   playwright-chrome:
-    image: ghcr.io/browserless/chromium:latest
+    image: ghcr.io/browserless/chromium:latest@sha256:c6b12b56731ace76f35de778ca93b12a1fb9c2ad0925f2b14e8423c056a9b62c
     hostname: playwright-chrome
     restart: unless-stopped
     environment:

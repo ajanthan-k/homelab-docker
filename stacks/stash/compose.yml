@@ -1,6 +1,6 @@
 services:
   stash:
-    image: stashapp/stash:latest
+    image: stashapp/stash:latest@sha256:1099ffd7cc53f165916a07644874448011308a46eadbcd4edd328786e59b5eb9
     container_name: stash
     restart: unless-stopped
     logging:
