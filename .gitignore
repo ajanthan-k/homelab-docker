@@ -2,6 +2,7 @@
 !.gitignore
 !scripts/
 !README.md
+!docs/
 !renovate.json5
 !stacks/
 !bootstrap/
