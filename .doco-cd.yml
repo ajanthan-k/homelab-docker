@@ -78,3 +78,13 @@ name: paperless-ngx
 working_dir: stacks/paperless-ngx
 external_secrets_paths:
   - path: op://Docker/paperless-ngx
+---
+name: cli-proxy-api
+working_dir: stacks/cli-proxy-api
+external_secrets_paths:
+  - path: op://Docker/cli-proxy-api
+---
+name: caddy
+working_dir: stacks/caddy
+external_secrets_paths:
+  - path: op://Docker/caddy

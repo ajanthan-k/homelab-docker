@@ -6,9 +6,9 @@ services:
     ports:
       - 127.0.0.1:8317:8317
     volumes:
-      - ./data/config.yaml:/CLIProxyAPI/config.yaml
-      - ./data/auth:/root/.cli-proxy-api
-      - ./data/plugins:/CLIProxyAPI/plugins
+      - /docker/stacks/cli-proxy-api/data/config.yaml:/CLIProxyAPI/config.yaml
+      - /docker/stacks/cli-proxy-api/data/auth:/root/.cli-proxy-api
+      - /docker/stacks/cli-proxy-api/data/plugins:/CLIProxyAPI/plugins
     networks: [default, caddy_proxy]
 
   bifrost:
@@ -21,9 +21,9 @@ services:
       APP_PORT: "8080"
       LOG_LEVEL: info
       LOG_STYLE: json
-      CLIPROXY_API_KEY: ${CLIPROXY_API_KEY}
+      CLIPROXY_API_KEY: ${CLIPROXY_API_KEY:?required}
     volumes:
-      - ./data/bifrost:/app/data
+      - /docker/stacks/cli-proxy-api/data/bifrost:/app/data
     networks: [default, caddy_proxy]
 
 networks:
