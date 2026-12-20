@@ -118,11 +118,8 @@ doorbell press has not been simulated or tested by the agent.
 ## Operations
 
 ```sh
-cd /docker/music-assistant
-docker compose config --quiet
-docker compose up -d
-docker compose ps
-docker compose logs --tail 100
+docker ps --filter label=com.docker.compose.project=music-assistant
+docker logs --tail 100 music-assistant
 ```
 
 The image is pinned to a stable version and digest. It uses the image's default
@@ -138,7 +135,7 @@ Back up `data/` and the private credential record. Stop Music Assistant for a
 filesystem copy of its databases, or use a consistent SQLite backup. Retain the
 whole state directory, including encryption keys and authentication databases.
 The Compose file and this README are allowed through `/docker/.gitignore`;
-all runtime state and credentials remain ignored. Changes are uncommitted.
+all runtime state and credentials remain ignored.
 
 ## Validation
 

@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Weekly, as root. Restore a stack: restic restore latest --tag docker --include /docker/stacks/<name> --target /
 set -uo pipefail
+umask 077
 
 ROOT=/docker
 CONF=/root/.config/restic

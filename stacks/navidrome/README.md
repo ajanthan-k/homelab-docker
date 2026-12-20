@@ -17,12 +17,12 @@ Change the password in Navidrome if desired, then log back into Soulbeet with
 the new password. Update your private password record too.
 
 slskd's **web** login is separate: `SLSKD_WEB_USERNAME` and
-`SLSKD_WEB_PASSWORD` in `secrets.env` (sops). Its Soulseek network login is another account,
+`SLSKD_WEB_PASSWORD` in the `navidrome` item in the Docker vault. Its Soulseek network login is another account,
 configured in `data/slskd/slskd.yml` or slskd's web configuration editor.
 Credentials and tokens belong in these private files or the apps' settings.
 
 Tidarr uses a password-only web login, initially the same password as
-Navidrome/Soulbeet. Its password and persistent JWT secret are in `secrets.env` (sops) as
+Navidrome/Soulbeet. Its password and persistent JWT secret are in the `navidrome` item in the Docker vault as
 `TIDARR_ADMIN_PASSWORD` and `TIDARR_JWT_SECRET`. Connect Tidal through Tidarr's
 device authentication dialog; enter subscription credentials only on Tidal's
 login page. Private Tidal authentication state lives under `data/tidarr/.tiddl`.
@@ -80,12 +80,12 @@ Your Soulseek account is configured and logged in. Soulbeet's downloader health
 check passes, and a live search through Soulbeet returned downloadable peer
 sources. To change or reconnect the account:
 
-1. Log into slskd using its web login from `secrets.env` (sops).
+1. Log into slskd using its web login from the `navidrome` item in the Docker vault.
 2. In the configuration editor, set `soulseek.username` and `soulseek.password`
    to your Soulseek account. These can also be edited directly in
    `data/slskd/slskd.yml`. When editing YAML, quote passwords as YAML strings.
 3. Save, then connect from slskd. If needed, run
-   `docker compose restart slskd` from this directory.
+   `docker restart slskd`.
 4. Confirm slskd reports **connected and logged in**. Soulbeet's downloader
    indicator should then become available.
 
@@ -123,7 +123,7 @@ For existing files, stage a **copy** under the downloads directory and import it
 interactively with the same config/database:
 
 ```sh
-docker compose exec soulbeet beet -c /config/config.yaml \
+docker exec soulbeet beet -c /config/config.yaml \
   -l /music/.beets_library.db -d /music import /downloads/manual-import
 ```
 
@@ -139,7 +139,7 @@ beets configuration and library database, even if Soulbeet's search UI failed:
 
 ```sh
 cd /docker/stacks/navidrome
-docker compose exec soulbeet beet -c /config/config.yaml \
+docker exec soulbeet beet -c /config/config.yaml \
   -l /music/.beets_library.db -d /music \
   import -c "/downloads/ALBUM_FOLDER"
 ```
@@ -321,11 +321,8 @@ from disk. Discovery requires actual audio downloads through connected slskd.
 ## Operations and backups
 
 ```sh
-cd /docker/stacks/navidrome
-docker compose config --quiet
-docker compose up -d
-docker compose ps
-docker compose logs --tail 100
+docker ps --filter label=com.docker.compose.project=navidrome
+docker logs --tail 100 navidrome
 ```
 
 Images are pinned to digests: Navidrome 0.64.2, slskd 0.26.2, Tidarr 1.2.8, and Soulbeet's
@@ -334,16 +331,12 @@ update needs a new digest in Compose. Keep the full-tier plugins when changing
 the beets config; `BEETS_CONFIG` **replaces**, rather than merges, the image's
 config. slskd must remain at least 0.26 for Soulbeet's batches API.
 
-Back up `secrets.env` (sops), `config/beets/`, `data/` (incl. `data/soulbeet/`),
+Back up `config/beets/`, `data/` (incl. `data/soulbeet/`),
 `data/slskd/`, the Caddyfile, and the music tree including `.beets_library.db`
 files. Include `data/tidarr/` (Tidal tokens/history/config) and `import-tidal`.
 Stop this stack while taking a filesystem copy of SQLite databases (or
 use SQLite-aware backups), then start it again. Preserve `SOULBEET_SECRET_KEY`:
 it encrypts stored provider credentials. Never commit private state or secrets.
-
-The Compose file, example environment, beets config, and these notes are allowed
-through `/docker/.gitignore`. Runtime files remain ignored. Changes are local
-and uncommitted; the repository's CD script stops when tracked changes exist.
 
 ## Validation performed
 
