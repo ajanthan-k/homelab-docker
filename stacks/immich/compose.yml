@@ -2,7 +2,7 @@ x-immich-env: &immich-env
   DB_HOSTNAME: immich_postgres
   DB_USERNAME: postgres
   DB_DATABASE_NAME: immich
-  DB_PASSWORD: ${DB_PASSWORD}
+  DB_PASSWORD: ${DB_PASSWORD:?required}
   REDIS_HOSTNAME: immich_redis
   TZ: Europe/London
 
@@ -16,7 +16,7 @@ services:
     environment: *immich-env
     volumes:
       - /mnt/storage/immich:/usr/src/app/upload
-      - ./data/server:/data
+      - /docker/stacks/immich/data/server:/data
     depends_on: [redis, database]
     networks: [default, caddy_proxy]
 
@@ -28,14 +28,14 @@ services:
       <<: *immich-env
       MACHINE_LEARNING_MODEL_REVISION: v2
     volumes:
-      - ./data/model-cache:/cache
+      - /docker/stacks/immich/data/model-cache:/cache
 
   redis:
     image: docker.io/redis:6.2-alpine@sha256:328fe6a5822256d065debb36617a8169dbfbd77b797c525288e465f56c1d392b
     container_name: immich_redis
     restart: always
     volumes:
-      - ./data/redis:/data
+      - /docker/stacks/immich/data/redis:/data
     healthcheck:
       test: redis-cli ping || exit 1
 
@@ -45,13 +45,13 @@ services:
     restart: always
     shm_size: 128mb
     environment:
-      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?required}
       POSTGRES_USER: postgres
       POSTGRES_DB: immich
       POSTGRES_INITDB_ARGS: --data-checksums
       DB_STORAGE_TYPE: HDD
     volumes:
-      - ./data/postgres:/var/lib/postgresql/data
+      - /docker/stacks/immich/data/postgres:/var/lib/postgresql/data
 
 networks:
   caddy_proxy:

@@ -1,16 +1,13 @@
 name: bentopdf
-force_recreate: true
 working_dir: stacks/bentopdf
 ---
 name: beszel
 working_dir: stacks/beszel
 ---
 name: changedetection
-force_recreate: true
 working_dir: stacks/changedetection
 ---
 name: cobalt
-force_recreate: true
 working_dir: stacks/cobalt
 ---
 name: dockhand
@@ -48,6 +45,7 @@ external_secrets_paths:
   - path: op://Docker/homepage
 ---
 name: karakeep
+force_recreate: true
 working_dir: stacks/karakeep
 external_secrets_paths:
   - path: op://Docker/karakeep
@@ -66,3 +64,21 @@ name: pocket-id
 working_dir: stacks/pocket-id
 external_secrets_paths:
   - path: op://Docker/pocket-id
+---
+name: dawarich
+force_recreate: true
+working_dir: stacks/dawarich
+external_secrets_paths:
+  - path: op://Docker/dawarich
+---
+name: immich
+force_recreate: true
+working_dir: stacks/immich
+external_secrets_paths:
+  - path: op://Docker/immich
+---
+name: paperless-ngx
+force_recreate: true
+working_dir: stacks/paperless-ngx
+external_secrets_paths:
+  - path: op://Docker/paperless-ngx

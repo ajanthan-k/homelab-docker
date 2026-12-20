@@ -11,7 +11,7 @@ services:
     networks:
       - default
     volumes:
-      - ./data/shared:/data
+      - /docker/stacks/dawarich/data/shared:/data
     healthcheck:
       test: [ "CMD", "redis-cli", "--raw", "incr", "ping" ]
       interval: 10s
@@ -27,11 +27,11 @@ services:
     networks:
       - default
     volumes:
-      - ./data/postgres:/var/lib/postgresql/data
-      - ./data/shared:/var/shared
+      - /docker/stacks/dawarich/data/postgres:/var/lib/postgresql/data
+      - /docker/stacks/dawarich/data/shared:/var/shared
     environment:
       POSTGRES_USER: postgres
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?required}
       POSTGRES_DB: dawarich
     healthcheck:
       test: [ "CMD-SHELL", "pg_isready -U postgres -d dawarich" ]
@@ -53,22 +53,22 @@ services:
       - caddy_proxy
       - default
     volumes:
-      - ./data/public:/var/app/public
-      - ./data/watched:/var/app/tmp/imports/watched
-      - ./data/storage:/var/app/storage
-      - ./data/postgres:/dawarich_db_data
+      - /docker/stacks/dawarich/data/public:/var/app/public
+      - /docker/stacks/dawarich/data/watched:/var/app/tmp/imports/watched
+      - /docker/stacks/dawarich/data/storage:/var/app/storage
+      - /docker/stacks/dawarich/data/postgres:/dawarich_db_data
     environment:
       RAILS_ENV: production
       REDIS_URL: redis://dawarich_redis:6379
       DATABASE_HOST: dawarich_db
       DATABASE_PORT: 5432
       DATABASE_USERNAME: postgres
-      DATABASE_PASSWORD: ${POSTGRES_PASSWORD}
+      DATABASE_PASSWORD: ${POSTGRES_PASSWORD:?required}
       DATABASE_NAME: dawarich
       APPLICATION_HOSTS: dawarich.internal.ajanthank.com,localhost,127.0.0.1,::1
       APPLICATION_PROTOCOL: http
       TIME_ZONE: Europe/London
-      SECRET_KEY_BASE: ${SECRET_KEY_BASE}
+      SECRET_KEY_BASE: ${SECRET_KEY_BASE:?required}
       RAILS_LOG_TO_STDOUT: "true"
       SELF_HOSTED: "true"
       STORE_GEODATA: "true"
@@ -77,8 +77,8 @@ services:
       WEB_CONCURRENCY: "0"
       BACKGROUND_PROCESSING_CONCURRENCY: 2
       OIDC_ISSUER: https://pocket-id.internal.ajanthank.com
-      OIDC_CLIENT_ID: ${OIDC_CLIENT_ID}
-      OIDC_CLIENT_SECRET: ${OIDC_CLIENT_SECRET}
+      OIDC_CLIENT_ID: ${OIDC_CLIENT_ID:?required}
+      OIDC_CLIENT_SECRET: ${OIDC_CLIENT_SECRET:?required}
       OIDC_REDIRECT_URI: https://dawarich.internal.ajanthank.com/users/auth/openid_connect/callback
       OIDC_PROVIDER_NAME: Pocket ID
       OIDC_PKCE_ENABLED: "true"

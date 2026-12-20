@@ -3,17 +3,17 @@ services:
     image: docker.io/library/redis:7
     restart: unless-stopped
     volumes:
-      - ./data/redis:/data
+      - /docker/stacks/paperless-ngx/data/redis:/data
 
   db:
     image: docker.io/library/postgres:15
     restart: unless-stopped
     volumes:
-      - ./data/postgres:/var/lib/postgresql/data
+      - /docker/stacks/paperless-ngx/data/postgres:/var/lib/postgresql/data
     environment:
       POSTGRES_DB: paperless
       POSTGRES_USER: paperless
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?required}
 
   webserver:
     image: ghcr.io/paperless-ngx/paperless-ngx:2.20.15@sha256:6c86cad803970ea782683a8e80e7403444c5bf3cf70de63b4d3c8e87500db92f
@@ -34,10 +34,10 @@ services:
       PAPERLESS_OCR_LANGUAGE: eng
       PAPERLESS_TIME_ZONE: Europe/London
       PAPERLESS_APPS: allauth.socialaccount.providers.openid_connect
-      PAPERLESS_SOCIALACCOUNT_PROVIDERS: ${PAPERLESS_SOCIALACCOUNT_PROVIDERS}
+      PAPERLESS_SOCIALACCOUNT_PROVIDERS: ${PAPERLESS_SOCIALACCOUNT_PROVIDERS:?required}
       PAPERLESS_SOCIALACCOUNT_ALLOW_SIGNUPS: "false"
     volumes:
-      - ./data/paperless:/usr/src/paperless/data
+      - /docker/stacks/paperless-ngx/data/paperless:/usr/src/paperless/data
       - /mnt/storage/paperless/media:/usr/src/paperless/media
       - /mnt/storage/paperless/consume:/usr/src/paperless/consume
       - /mnt/storage/paperless/export:/usr/src/paperless/export
