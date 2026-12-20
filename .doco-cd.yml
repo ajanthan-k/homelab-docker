@@ -45,7 +45,6 @@ external_secrets_paths:
   - path: op://Docker/homepage
 ---
 name: karakeep
-force_recreate: true
 working_dir: stacks/karakeep
 external_secrets_paths:
   - path: op://Docker/karakeep
@@ -66,19 +65,16 @@ external_secrets_paths:
   - path: op://Docker/pocket-id
 ---
 name: dawarich
-force_recreate: true
 working_dir: stacks/dawarich
 external_secrets_paths:
   - path: op://Docker/dawarich
 ---
 name: immich
-force_recreate: true
 working_dir: stacks/immich
 external_secrets_paths:
   - path: op://Docker/immich
 ---
 name: paperless-ngx
-force_recreate: true
 working_dir: stacks/paperless-ngx
 external_secrets_paths:
   - path: op://Docker/paperless-ngx

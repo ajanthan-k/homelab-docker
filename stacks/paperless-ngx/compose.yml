@@ -1,12 +1,12 @@
 services:
   broker:
-    image: docker.io/library/redis:7
+    image: docker.io/library/redis:7@sha256:19f8c410eb398a34e767a57c9fd37cb9fb6e8c7b34439db8e8b856d861c10669
     restart: unless-stopped
     volumes:
       - /docker/stacks/paperless-ngx/data/redis:/data
 
   db:
-    image: docker.io/library/postgres:15
+    image: docker.io/library/postgres:15.20-bookworm@sha256:d779f60c7ab018259d986f11f14f5ab741e76f94d2d8781019d1b946bb4bd4f7
     restart: unless-stopped
     volumes:
       - /docker/stacks/paperless-ngx/data/postgres:/var/lib/postgresql/data
@@ -43,7 +43,7 @@ services:
       - /mnt/storage/paperless/export:/usr/src/paperless/export
 
   gotenberg:
-    image: docker.io/gotenberg/gotenberg:8.7
+    image: docker.io/gotenberg/gotenberg:8.7@sha256:437b9cd3c35113774818b30767ae267cb08f04d88125410c135cdd5952c0571e
     restart: unless-stopped
     command:
       - gotenberg
@@ -51,7 +51,7 @@ services:
       - --chromium-allow-list=file:///tmp/.*
 
   tika:
-    image: docker.io/apache/tika:latest
+    image: docker.io/apache/tika:latest@sha256:12c38d08541b5cfc5b2da7c1da8f561444fefed96a34ced42d3241c98f073864
     restart: unless-stopped
 
 networks:
