@@ -21,6 +21,8 @@ Check `$restore_dir/docker/stacks/myapp`. Stop Doco CD and the affected stack, m
 
 **PostgreSQL** backups are SQL dumps in `data/db-dump/`. Start the database alone with an empty data directory. Pipe the dump through `gzip -dc` into `psql` as the database admin. Check for errors and reconcile any restored passwords with 1Password.
 
+**Pocket ID** needs the original `ENCRYPTION_KEY` from 1Password. The weekly backup includes `data/export.zip` for [Pocket ID’s import command](https://pocket-id.org/docs/setup/backups). Recreate `data/cache` and make sure both it and `data/pocket-id` are writable by UID 1000.
+
 Restart the stack and Doco CD. Check the app can read its data before deleting the old copy.
 
 ## Rebuild the server

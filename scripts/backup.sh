@@ -39,6 +39,17 @@ main() {
 
     dump_postgres
 
+    local archive=$ROOT/stacks/pocket-id/data/export.zip
+    if docker exec pocket-id /app/pocket-id export --path - > "$archive.tmp" &&
+        unzip -tq "$archive.tmp" >/dev/null &&
+        mv "$archive.tmp" "$archive"; then
+        log "exported pocket-id"
+    else
+        rm -f "$archive.tmp"
+        failed+=("export:pocket-id")
+        log "ERROR exporting pocket-id"
+    fi
+
     if restic backup --quiet --host docker --tag "$TAG" \
         --exclude-file "$ROOT/scripts/backup-excludes.txt" --exclude-caches "$ROOT"; then
         log "backed up $ROOT"
