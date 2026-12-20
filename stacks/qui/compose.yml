@@ -4,7 +4,7 @@ services:
     container_name: qui
     restart: unless-stopped
     volumes:
-      - ./data/qui:/config
+      - /docker/stacks/qui/data/qui:/config
       - /mnt/data/torrents:/data/torrents
     networks: [caddy_proxy]
 

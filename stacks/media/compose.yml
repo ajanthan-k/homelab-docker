@@ -10,7 +10,7 @@ services:
       - TZ=Europe/London
       - UMASK=002
     volumes:
-      - ./data/radarr:/config
+      - /docker/stacks/media/data/radarr:/config
       - /mnt/data:/data
 
   sonarr:
@@ -24,7 +24,7 @@ services:
       - TZ=Europe/London
       - UMASK=002
     volumes:
-      - ./data/sonarr:/config
+      - /docker/stacks/media/data/sonarr:/config
       - /mnt/data:/data
 
   bazarr:
@@ -38,7 +38,7 @@ services:
       - TZ=Europe/London
       - UMASK=002
     volumes:
-      - ./data/bazarr:/config
+      - /docker/stacks/media/data/bazarr:/config
       - /mnt/data/media:/data/media
 
   prowlarr:
@@ -52,7 +52,7 @@ services:
       - UMASK=002
       - TZ=Europe/London
     volumes:
-      - ./data/prowlarr:/config:rw
+      - /docker/stacks/media/data/prowlarr:/config:rw
 
   seerr:
     image: ghcr.io/seerr-team/seerr:v3.5.2@sha256:aadee014b40e28cf9aa4928bc9d1183a6eb08f8c44d543cddc9efdcb16549be2
@@ -63,7 +63,7 @@ services:
       - LOG_LEVEL=debug
       - TZ=Europe/London
     volumes:
-      - ./data/seerr:/app/config
+      - /docker/stacks/media/data/seerr:/app/config
     healthcheck:
       test: wget --no-verbose --tries=1 --spider http://localhost:5055/api/v1/settings/public || exit 1
       start_period: 20s
@@ -90,8 +90,8 @@ services:
       - TZ=Europe/London
       - LIBTORRENT=v1
     volumes:
-      - ./data/qbittorrent:/config:rw
-      - ./data/qbittorrent/VueTorrent:/app/vuetorrent
+      - /docker/stacks/media/data/qbittorrent:/config:rw
+      - /docker/stacks/media/data/qbittorrent/VueTorrent:/app/vuetorrent
       - /mnt/data/torrents:/data/torrents:rw
 
   autobrr:
@@ -103,7 +103,7 @@ services:
     environment:
       - TZ=Europe/London
     volumes:
-      - ./data/autobrr:/config
+      - /docker/stacks/media/data/autobrr:/config
 
   omegabrr:
     image: ghcr.io/autobrr/omegabrr:v1.16.0@sha256:fe529c331217e0624c505a1aa47d2a089314e8a284d38a621135b848eeef64ad
@@ -111,7 +111,7 @@ services:
     restart: unless-stopped
     user: 1000:1000
     volumes:
-      - ./data/omegabrr:/config
+      - /docker/stacks/media/data/omegabrr:/config
 
   seasonpackarr:
     image: ghcr.io/nuxencs/seasonpackarr:v1.0.0@sha256:27b5dd78d9d9f9d27e6cc52cb151d3fd098ba83f12eee8026a3f9cb8bb4bcf3c
@@ -120,7 +120,7 @@ services:
     user: 1000:1000
     # Config is in data/seasonpackarr/config.yaml; v1 refuses to start with old v0 env vars
     volumes:
-      - ./data/seasonpackarr:/config
+      - /docker/stacks/media/data/seasonpackarr:/config
       - /mnt/data/torrents:/data/torrents
 
 networks:

@@ -10,7 +10,7 @@ services:
       TZ: Europe/London
       LOG_LEVEL: info
     volumes:
-      - ./data/music-assistant:/data
+      - /docker/stacks/music-assistant/data/music-assistant:/data
     healthcheck:
       test: [CMD, python3, -c, "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8095/info', timeout=4).close()"]
       interval: 30s

@@ -14,10 +14,11 @@ failed=()
 log() { printf '%s %s\n' "$(date '+%F %T')" "$*"; }
 
 dump_postgres() {
-    local c dir user out
+    local c project dir user out
     for c in $(docker ps --filter status=running --format '{{.Names}} {{.Image}}' | awk '$2 ~ /postgres|postgis/ {print $1}'); do
-        dir=$(docker inspect -f '{{index .Config.Labels "com.docker.compose.project.working_dir"}}' "$c")
-        [[ -n $dir && -d $dir ]] || { log "skip dump $c: no compose dir"; continue; }
+        project=$(docker inspect -f '{{index .Config.Labels "com.docker.compose.project"}}' "$c")
+        dir="$ROOT/stacks/$project"
+        [[ -n $project && -d $dir/data ]] || { failed+=("dump:$c"); log "ERROR no data directory for $c"; continue; }
         user=$(docker exec "$c" sh -c 'echo "${POSTGRES_USER:-postgres}"')
         out=$dir/data/db-dump
         mkdir -p "$out"

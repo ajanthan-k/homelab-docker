@@ -4,8 +4,8 @@ services:
     container_name: olivetin
     restart: unless-stopped
     volumes:
-      - ./config:/config
-      - ./data/ssh:/home/olivetin/.ssh
+      - /docker/stacks/olivetin/config:/config
+      - /docker/stacks/olivetin/data/ssh:/home/olivetin/.ssh
     networks: [caddy_proxy]
 
 networks:

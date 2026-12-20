@@ -1,0 +1,35 @@
+name: bentopdf
+working_dir: stacks/bentopdf
+---
+name: beszel
+working_dir: stacks/beszel
+---
+name: changedetection
+working_dir: stacks/changedetection
+---
+name: cobalt
+working_dir: stacks/cobalt
+---
+name: dockhand
+working_dir: stacks/dockhand
+---
+name: homeassistant
+working_dir: stacks/homeassistant
+---
+name: jellyfin
+working_dir: stacks/jellyfin
+---
+name: media
+working_dir: stacks/media
+---
+name: music-assistant
+working_dir: stacks/music-assistant
+---
+name: olivetin
+working_dir: stacks/olivetin
+---
+name: qui
+working_dir: stacks/qui
+---
+name: stash
+working_dir: stacks/stash

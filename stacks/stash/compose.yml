@@ -16,11 +16,11 @@ services:
       STASH_CACHE: /cache/
       STASH_PORT: 9999
     volumes:
-      - ./data/config:/root/.stash
-      - ./data/metadata:/metadata
-      - ./data/blobs:/blobs
-      - ./data/cache:/cache
-      - ./data/generated:/generated
+      - /docker/stacks/stash/data/config:/root/.stash
+      - /docker/stacks/stash/data/metadata:/metadata
+      - /docker/stacks/stash/data/blobs:/blobs
+      - /docker/stacks/stash/data/cache:/cache
+      - /docker/stacks/stash/data/generated:/generated
       - /mnt/data/torrents/other:/data/torrents
       - /mnt/storage/Random/Afreeca:/data/Afreeca
     networks: [caddy_proxy]

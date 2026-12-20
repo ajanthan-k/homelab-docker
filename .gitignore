@@ -5,6 +5,8 @@
 !README.md
 !renovate.json5
 !stacks/
+!bootstrap/
+!.doco-cd.yml
 
 .env
 stacks/*/data/

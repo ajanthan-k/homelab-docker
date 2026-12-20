@@ -1,0 +1,45 @@
+name: delivery
+services:
+  op-connect-api:
+    restart: unless-stopped
+    image: 1password/connect-api@sha256:9b653c5e6dc66e7cf61f247a27044b8bb2abecc7a55911eb32916d4fbfb3be12
+    volumes: &storage
+      - type: bind
+        source: /etc/doco-cd/1password-credentials.json
+        target: /home/opuser/.op/1password-credentials.json
+        read_only: true
+        bind:
+          create_host_path: false
+      - /var/lib/doco-cd/connect:/home/opuser/.op/data
+  op-connect-sync:
+    restart: unless-stopped
+    image: 1password/connect-sync@sha256:3e4210b2fd11871782d4aaf9c46c132787c97456f2c857986b38dd0465527020
+    volumes: *storage
+    networks: [default, outbound]
+  doco-cd:
+    image: ghcr.io/kimdre/doco-cd:0.143.0@sha256:8e1fb7ecf57f7ccb945f10bc08c582b02ca807139f049f30f6ee66e32284130e
+    restart: unless-stopped
+    depends_on: [op-connect-api, op-connect-sync]
+    networks: [default, outbound]
+    environment:
+      TZ: Europe/London
+      POLL_CONFIG: |
+        - url: https://github.com/ajanthan-k/homelab-docker.git
+          reference: main
+          interval: 5m
+      SECRET_PROVIDER: 1password
+      SECRET_PROVIDER_CONNECT_HOST: http://op-connect-api:8080
+      SECRET_PROVIDER_CONNECT_TOKEN_FILE: /run/secrets/connect
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - /var/lib/doco-cd/artifacts:/data
+      - type: bind
+        source: /etc/doco-cd/connect-token
+        target: /run/secrets/connect
+        read_only: true
+        bind:
+          create_host_path: false
+networks:
+  default:
+    internal: true
+  outbound: {}

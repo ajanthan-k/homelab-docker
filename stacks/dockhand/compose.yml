@@ -14,7 +14,7 @@ services:
       EXTRA_STACK_ROOTS: /docker/stacks
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock
-      - ./data/dockhand:/app/data
+      - /docker/stacks/dockhand/data/dockhand:/app/data
       - /docker/stacks:/docker/stacks:ro
     networks: [caddy_proxy]
 

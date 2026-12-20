@@ -8,4 +8,4 @@ services:
     environment:
       TZ: Europe/London
     volumes:
-      - ./data/homeassistant:/config
+      - /docker/stacks/homeassistant/data/homeassistant:/config

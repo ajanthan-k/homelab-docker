@@ -12,7 +12,7 @@ services:
       - TZ=Europe/London
       - UMASK=002
     volumes:
-      - ./data/jellyfin:/config
+      - /docker/stacks/jellyfin/data/jellyfin:/config
       - /mnt/data/media:/data/media
     devices:
       - /dev/dri:/dev/dri

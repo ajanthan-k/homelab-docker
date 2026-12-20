@@ -5,7 +5,7 @@ services:
     hostname: changedetection
     restart: unless-stopped
     volumes:
-      - ./data/changedetection:/datastore
+      - /docker/stacks/changedetection/data/changedetection:/datastore
     environment:
       PLAYWRIGHT_DRIVER_URL: ws://playwright-chrome:3000/?stealth=1&--disable-web-security=true
     depends_on: [playwright-chrome]
