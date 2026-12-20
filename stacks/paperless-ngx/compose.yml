@@ -24,6 +24,11 @@ services:
     environment:
       PAPERLESS_URL: https://paperless.internal.ajanthank.com
       PAPERLESS_REDIS: redis://broker:6379
+      PAPERLESS_SECRET_KEY: ${PAPERLESS_SECRET_KEY:?required}
+      PAPERLESS_DBENGINE: postgresql
+      PAPERLESS_DBPASS: ${POSTGRES_PASSWORD:?required}
+      PAPERLESS_CONSUMER_DELETE_DUPLICATES: "true"
+      PAPERLESS_CONSUMER_POLLING_INTERVAL: 10
       PAPERLESS_DBHOST: db
       USERMAP_UID: 1000
       USERMAP_GID: 1000
