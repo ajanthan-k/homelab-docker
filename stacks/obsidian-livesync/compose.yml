@@ -6,10 +6,10 @@ services:
     environment:
       SERVER_URL: https://obsidian.internal.ajanthank.com
       COUCHDB_USER: admin
-      COUCHDB_PASSWORD: ${COUCHDB_PASSWORD}
+      COUCHDB_PASSWORD: ${COUCHDB_PASSWORD:?required}
       COUCHDB_DATABASE: obsidian
     volumes:
-      - ./data/couchdb:/opt/couchdb/data
+      - /docker/stacks/obsidian-livesync/data/couchdb:/opt/couchdb/data
     networks: [caddy_proxy]
 
 networks:

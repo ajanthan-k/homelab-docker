@@ -8,8 +8,9 @@ services:
     memswap_limit: 1g
     # Host network to reach the local-only HA-MCP server
     network_mode: host
-    env_file: .env
     environment:
+      SSO_CLIENT_ID: ${SSO_CLIENT_ID:?required}
+      SSO_CLIENT_SECRET: ${SSO_CLIENT_SECRET:?required}
       HOST: 172.22.0.1
       PORT: "4400"
       BETTER_AUTH_URL: https://mcp.internal.ajanthank.com
@@ -21,7 +22,7 @@ services:
       # Deliberately closed port: disables traces, logs still go to docker
       OTEL_EXPORTER_OTLP_LOGS_ENDPOINT: http://127.0.0.1:9/v1/logs
     volumes:
-      - ./data/executor:/app/data
+      - /docker/stacks/executor/data/executor:/app/data
     # Image probes 127.0.0.1, but it listens on HOST
     healthcheck:
       disable: true

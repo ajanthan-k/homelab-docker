@@ -3,8 +3,12 @@ services:
     image: ghcr.io/karakeep-app/karakeep:0.36.0@sha256:b6edd18580d4db13093fcddc6cd1fafc9787524a265c4060352f34c91ca8c9d2
     container_name: karakeep-app
     restart: unless-stopped
-    env_file: .env
     environment:
+      MEILI_MASTER_KEY: ${MEILI_MASTER_KEY:?required}
+      NEXTAUTH_SECRET: ${NEXTAUTH_SECRET:?required}
+      OAUTH_CLIENT_ID: ${OAUTH_CLIENT_ID:?required}
+      OAUTH_CLIENT_SECRET: ${OAUTH_CLIENT_SECRET:?required}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:?required}
       NEXTAUTH_URL: https://karakeep.internal.ajanthank.com
       MEILI_ADDR: http://karakeep-meilisearch:7700
       BROWSER_WEB_URL: http://karakeep-chrome:9222
@@ -19,7 +23,7 @@ services:
       OAUTH_PROVIDER_NAME: Pocket ID
       OAUTH_ALLOW_DANGEROUS_EMAIL_ACCOUNT_LINKING: "true"
     volumes:
-      - ./data/karakeep:/data
+      - /docker/stacks/karakeep/data/karakeep:/data
     networks: [default, caddy_proxy]
 
   karakeep-chrome:
@@ -39,10 +43,10 @@ services:
     container_name: karakeep-meilisearch
     restart: unless-stopped
     environment:
-      MEILI_MASTER_KEY: ${MEILI_MASTER_KEY}
+      MEILI_MASTER_KEY: ${MEILI_MASTER_KEY:?required}
       MEILI_NO_ANALYTICS: "true"
     volumes:
-      - ./data/meilisearch:/meili_data
+      - /docker/stacks/karakeep/data/meilisearch:/meili_data
 
 networks:
   caddy_proxy:

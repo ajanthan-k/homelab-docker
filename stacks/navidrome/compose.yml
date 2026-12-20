@@ -17,7 +17,7 @@ services:
       ND_ENABLETRANSCODINGCONFIG: "true"
       ND_DEFAULTDOWNSAMPLINGFORMAT: opus
     volumes:
-      - ./data/navidrome:/data
+      - /docker/stacks/navidrome/data/navidrome:/data
       - type: bind
         source: /mnt/data/media/music
         target: /music
@@ -41,13 +41,13 @@ services:
       TZ: Europe/London
       DATABASE_URL: sqlite:/data/soulbeet.db
       DOWNLOAD_PATH: /downloads
-      SECRET_KEY: ${SOULBEET_SECRET_KEY}
+      SECRET_KEY: ${SOULBEET_SECRET_KEY:?required}
       NAVIDROME_URL: http://navidrome:4533
       BEETS_CONFIG: /config/config.yaml
       BEETS_ALBUM_MODE: "true"
       RUST_LOG: info
     volumes:
-      - ./data/soulbeet:/data
+      - /docker/stacks/navidrome/data/soulbeet:/data
       - ./config/beets:/config:ro
       - type: bind
         source: /mnt/data/soulseek/downloads
@@ -86,15 +86,15 @@ services:
       PUID: "1000"
       PGID: "1000"
       UMASK: "0022"
-      ADMIN_PASSWORD: ${TIDARR_ADMIN_PASSWORD}
-      JWT_SECRET: ${TIDARR_JWT_SECRET}
+      ADMIN_PASSWORD: ${TIDARR_ADMIN_PASSWORD:?required}
+      JWT_SECRET: ${TIDARR_JWT_SECRET:?required}
       ENABLE_HISTORY: "true"
       ENABLE_BEETS: "false"
       REPLAY_GAIN: "false"
       PLAYLIST_ALBUMS: "false"
       LOCK_QUALITY: "true"
     volumes:
-      - ./data/tidarr:/shared
+      - /docker/stacks/navidrome/data/tidarr:/shared
       - type: bind
         source: /mnt/data/tidal/processing
         target: /shared/.processing
@@ -121,10 +121,10 @@ services:
       SLSKD_INCOMPLETE_DIR: /incomplete
       SLSKD_UMASK: "0022"
       SLSKD_USERNAME: ajanthan
-      SLSKD_PASSWORD: ${SLSKD_WEB_PASSWORD}
-      SLSKD_API_KEY: "role=ReadWrite;${SLSKD_API_KEY}"
+      SLSKD_PASSWORD: ${SLSKD_WEB_PASSWORD:?required}
+      SLSKD_API_KEY: "role=ReadWrite;${SLSKD_API_KEY:?required}"
     volumes:
-      - ./data/slskd:/app
+      - /docker/stacks/navidrome/data/slskd:/app
       - type: bind
         source: /mnt/data/soulseek/downloads
         target: /downloads

@@ -1,13 +1,16 @@
 name: bentopdf
+force_recreate: true
 working_dir: stacks/bentopdf
 ---
 name: beszel
 working_dir: stacks/beszel
 ---
 name: changedetection
+force_recreate: true
 working_dir: stacks/changedetection
 ---
 name: cobalt
+force_recreate: true
 working_dir: stacks/cobalt
 ---
 name: dockhand
@@ -33,3 +36,33 @@ working_dir: stacks/qui
 ---
 name: stash
 working_dir: stacks/stash
+---
+name: executor
+working_dir: stacks/executor
+external_secrets_paths:
+  - path: op://Docker/executor
+---
+name: homepage
+working_dir: stacks/homepage
+external_secrets_paths:
+  - path: op://Docker/homepage
+---
+name: karakeep
+working_dir: stacks/karakeep
+external_secrets_paths:
+  - path: op://Docker/karakeep
+---
+name: navidrome
+working_dir: stacks/navidrome
+external_secrets_paths:
+  - path: op://Docker/navidrome
+---
+name: obsidian-livesync
+working_dir: stacks/obsidian-livesync
+external_secrets_paths:
+  - path: op://Docker/obsidian-livesync
+---
+name: pocket-id
+working_dir: stacks/pocket-id
+external_secrets_paths:
+  - path: op://Docker/pocket-id
