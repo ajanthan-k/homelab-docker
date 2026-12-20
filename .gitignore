@@ -1,6 +1,5 @@
 /*
 !.gitignore
-!.sops.yaml
 !scripts/
 !README.md
 !renovate.json5
@@ -9,6 +8,7 @@
 !.doco-cd.yml
 
 .env
+secrets.env
 stacks/*/data/
 
 !portainer/

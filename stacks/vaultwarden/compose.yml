@@ -10,7 +10,7 @@ services:
       WEBSOCKET_ENABLED: "true"
       DOMAIN: https://vault.ajanthank.com
     volumes:
-      - ./data/vaultwarden:/data
+      - /docker/stacks/vaultwarden/data/vaultwarden:/data
     networks: [caddy_proxy]
 
 networks:

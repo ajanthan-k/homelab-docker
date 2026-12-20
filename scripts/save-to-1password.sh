@@ -3,7 +3,6 @@
 set -euo pipefail
 
 VAULT=${VAULT:-Homelab}
-HOSTNAME_TAG=$(hostname)
 
 if [[ -z ${OP_SERVICE_ACCOUNT_TOKEN:-} ]] && ! op whoami >/dev/null 2>&1; then
     if [[ -z $(op account list 2>/dev/null) ]]; then
@@ -55,13 +54,9 @@ PY
 }
 
 echo "Master keys:"
-create "SOPS age key ($HOSTNAME_TAG)" "$(secret_note "SOPS age key ($HOSTNAME_TAG)" "age key" \
-    "$(cat ~/.config/sops/age/keys.txt)" \
-    "Decrypts stacks/*/secrets.env. Restore to ~/.config/sops/age/keys.txt and /root/.config/sops/age/keys.txt (chmod 600).")"
-
 create "restic repository password" "$(secret_note "restic repository password" "password" \
     "$(sudo cat /root/.config/restic/password)" \
-    "NAS repo /mnt/storage/backups/restic and the R2 repo. Restore to /root/.config/restic/password (chmod 600).")"
+    "R2 repository. Restore to /root/.config/restic/password (chmod 600).")"
 
 if sudo test -f /docker/stacks/olivetin/data/ssh/id_rsa; then
     create "OliveTin SSH key" "$(secret_note "OliveTin SSH key" "private key" \
@@ -82,4 +77,4 @@ for pair in "music-assistant|https://music-assistant.internal.ajanthank.com" \
     done
 done
 
-echo "Done. Check the $VAULT vault, then tell Claude so it can delete the credentials.local.json files."
+echo "Done. Verify the saved items in $VAULT."

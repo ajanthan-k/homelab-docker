@@ -5,7 +5,7 @@ services:
     restart: unless-stopped
     profiles: [stopped]
     volumes:
-      - ./data/actual:/data
+      - /docker/stacks/actualbudget/data/actual:/data
     networks: [caddy_proxy]
 
 networks:
