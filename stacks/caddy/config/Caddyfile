@@ -131,6 +131,10 @@ music-assistant.{$MY_DOMAIN} {
 	reverse_proxy host.docker.internal:8095
 }
 
+aurral.{$MY_DOMAIN} {
+	reverse_proxy aurral:3001
+}
+
 soulbeet.{$MY_DOMAIN} {
 	reverse_proxy soulbeet:9765
 }

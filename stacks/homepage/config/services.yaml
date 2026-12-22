@@ -297,6 +297,12 @@
         - slskStatus
         - downloads
         - uploads
+  - Aurral:
+      icon: aurral.png
+      href: https://aurral.internal.ajanthank.com
+      description: Find, preview & download music (trial)
+      server: local
+      container: aurral
   - Soulbeet:
       icon: /images/soulbeet.svg
       href: https://soulbeet.internal.ajanthank.com

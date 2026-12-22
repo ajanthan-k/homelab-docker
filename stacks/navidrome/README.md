@@ -7,12 +7,15 @@ Navidrome library and Home Assistant; see its [deployment notes](../music-assist
 ## Services and sign-in
 
 - Navidrome: <https://navidrome.internal.ajanthank.com>
+- Aurral (trial): <https://aurral.internal.ajanthank.com>
 - Soulbeet: <https://soulbeet.internal.ajanthank.com>
 - slskd: <https://slskd.internal.ajanthank.com>
 - Tidarr: <https://tidarr.internal.ajanthank.com>
 
 Soulbeet also accepts Pocket ID. Its separate `admin` account is in 1Password
 (Homelab vault, "soulbeet admin").
+
+Aurral has its own account in 1Password (Homelab vault, "aurral").
 
 Navidrome and Soulbeet use the same account. The initial username and generated
 password are in 1Password (Homelab vault, "navidrome").
@@ -75,6 +78,28 @@ Service databases live on the local SSD. Soulbeet keeps a beets database for eac
 library folder under `/data/beets-libraries`; the one for `/music` is
 `/data/beets-libraries/music/.beets_library.db`. Avoid concurrent manual beets
 writes, and include these files in backups.
+
+## Aurral trial
+
+Aurral searches, previews and downloads music through Tidarr first, then slskd.
+Soulbeet stays in place until the trial is over.
+
+- Downloads go to `/mnt/data/media/music/Aurral`, inside the main music folder, so
+  Navidrome picks them up on its next scan. Nothing moves them afterwards.
+- Aurral names and tags these files. beets doesn't know about them, so don't move
+  or rename them with beets.
+- Aurral can play the rest of the library but only has read-only access to it.
+- Full-song previews come from YouTube. AAC is turned off in the quality profile so
+  that YouTube audio is never kept as a download.
+- Tidarr downloads whole albums. For a single song, Aurral keeps the song and
+  deletes the rest. Albums wait in `/mnt/data/tidal/aurral` until collected.
+- Aurral's developers have frozen the built-in Tidarr connector:
+  <https://github.com/lklynet/aurral/issues/2970>.
+
+To end the trial, remove the `aurral` service, its Caddy route and its Homepage
+entry, and the `/shared/nzb_downloads` mount from Tidarr. Import anything worth
+keeping from the `Aurral` folder with beets, then delete
+`/docker/stacks/navidrome/data/aurral`.
 
 ## Soulseek connection
 
