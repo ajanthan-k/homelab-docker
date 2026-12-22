@@ -15,7 +15,13 @@ If the service belongs to an existing stack, add it to that stack’s Compose fi
    ```
 
 4. For a web app, join the external `caddy_proxy` network and add a route to the [Caddyfile](../stacks/caddy/config/Caddyfile). Use the service name and internal port, for example `reverse_proxy myapp:8080`. You usually don't need to publish a host port.
-5. Push to `main`. Doco CD checks every five minutes. To check the deployment on the server, run
+5. Push to `main`. Doco CD checks every five minutes. To deploy straight away, run this on the server. It only sends a signal and doesn't stop the container.
+
+   ```sh
+   docker kill --signal=HUP delivery-doco-cd-1
+   ```
+
+   To check the deployment, run
 
    ```sh
    docker compose -f /docker/bootstrap/compose.yml logs --tail 50 doco-cd
