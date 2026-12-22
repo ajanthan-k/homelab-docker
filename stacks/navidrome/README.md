@@ -11,6 +11,9 @@ Navidrome library and Home Assistant; see its [deployment notes](../music-assist
 - slskd: <https://slskd.internal.ajanthank.com>
 - Tidarr: <https://tidarr.internal.ajanthank.com>
 
+Soulbeet also accepts Pocket ID. Its separate `admin` account is in 1Password
+(Homelab vault, "soulbeet admin").
+
 Navidrome and Soulbeet use the same account. The initial username and generated
 password are in 1Password (Homelab vault, "navidrome").
 Change the password in Navidrome if desired, then log back into Soulbeet with
@@ -68,11 +71,10 @@ as UID/GID 1000:1000.
 
 `/mnt/data` is an NFS mount. Navidrome polls every five minutes because NFS
 filesystem events are unreliable. You can also trigger a scan from Navidrome.
-Service databases live on the local SSD. Soulbeet additionally keeps a beets
-database named `.beets_library.db` in **each library folder**, including future
-discovery folders, as required by the app. Those per-folder databases therefore
-live alongside music on NFS; keep one Soulbeet instance and avoid concurrent
-manual beets writes. Do not exclude these files from library backups.
+Service databases live on the local SSD. Soulbeet keeps a beets database for each
+library folder under `/data/beets-libraries`; the one for `/music` is
+`/data/beets-libraries/music/.beets_library.db`. Avoid concurrent manual beets
+writes, and include these files in backups.
 
 ## Soulseek connection
 
@@ -124,7 +126,7 @@ interactively with the same config/database:
 
 ```sh
 docker exec soulbeet beet -c /config/config.yaml \
-  -l /music/.beets_library.db -d /music import /downloads/manual-import
+  -l /data/beets-libraries/music/.beets_library.db -d /music import /downloads/manual-import
 ```
 
 The import moves staged files and writes tags. Work on copies if preserving
@@ -140,7 +142,7 @@ beets configuration and library database, even if Soulbeet's search UI failed:
 ```sh
 cd /docker/stacks/navidrome
 docker exec soulbeet beet -c /config/config.yaml \
-  -l /music/.beets_library.db -d /music \
+  -l /data/beets-libraries/music/.beets_library.db -d /music \
   import -c "/downloads/ALBUM_FOLDER"
 ```
 
@@ -221,10 +223,10 @@ cd /docker/stacks/navidrome
 ```
 
 The helper runs `config/beets/import_tidal.py`, accepts FLAC only, and uses
-`/music/.beets_library.db`. It copies
-staged files into `/mnt/data/media/music`, preserving Tidarr's downloaded
-originals so its existing-file check keeps working. Duplicate imports skip
-existing library tracks. Imports preserve Tidal metadata (`-A`) by default;
+Soulbeet's beets database for `/music`. It copies staged files into
+`/mnt/data/media/music`, checks that the new files decode, then deletes staged
+files whose recording (ISRC) is in the library. Pass `--keep` to leave them.
+Duplicate imports skip existing library tracks. Imports preserve Tidal metadata (`-A`) by default;
 Tidal already supplies release information, and unnecessary MusicBrainz
 rematching can choose another edition or skip a valid album. `--match` opts
 complete albums into MusicBrainz matching. Mixed tracks always use `-s -A`
@@ -262,10 +264,9 @@ Navidrome auto-scan integration is intentionally unset: a finished Tidarr job
 only means staging is ready; Navidrome picks up files after beets imports them.
 Navidrome scans every five minutes, or use its UI to scan immediately.
 
-Staging and the managed library each hold a copy. After successful import,
-staged files can be deleted to reclaim space, but Tidarr's path-based existing
-file detection then cannot see them; download history still records completed
-requests. Keep finished files in `/mnt/data/media/music`.
+Tidarr's path-based existing file detection can't see music after staging is
+cleaned, so requesting it again downloads it again. The import then skips the
+tracks you own and removes the new copies.
 
 ## Navidrome streaming quality
 
@@ -332,8 +333,7 @@ the beets config; `BEETS_CONFIG` **replaces**, rather than merges, the image's
 config. slskd must remain at least 0.26 for Soulbeet's batches API.
 
 Back up `config/beets/`, `data/` (incl. `data/soulbeet/`),
-`data/slskd/`, the Caddyfile, and the music tree including `.beets_library.db`
-files. Include `data/tidarr/` (Tidal tokens/history/config) and `import-tidal`.
+`data/slskd/`, the Caddyfile, and the music tree. Include `data/tidarr/` (Tidal tokens/history/config) and `import-tidal`.
 Stop this stack while taking a filesystem copy of SQLite databases (or
 use SQLite-aware backups), then start it again. Preserve `SOULBEET_SECRET_KEY`:
 it encrypts stored provider credentials. Never commit private state or secrets.

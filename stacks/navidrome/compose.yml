@@ -43,6 +43,11 @@ services:
       DOWNLOAD_PATH: /downloads
       SECRET_KEY: ${SOULBEET_SECRET_KEY:?required}
       NAVIDROME_URL: http://navidrome:4533
+      # Public client using PKCE, so there is no client secret.
+      OIDC_ISSUER_URL: https://pocket-id.internal.ajanthank.com
+      OIDC_CLIENT_ID: soulbeet
+      OIDC_REDIRECT_URL: https://soulbeet.internal.ajanthank.com/api/auth/oidc/callback
+      OIDC_PROVIDER_NAME: Pocket ID
       BEETS_CONFIG: /config/config.yaml
       BEETS_ALBUM_MODE: "true"
       RUST_LOG: info
