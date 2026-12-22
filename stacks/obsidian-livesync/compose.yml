@@ -1,6 +1,6 @@
 services:
   couchdb-obsidian-livesync:
-    image: docker.io/oleduc/docker-obsidian-livesync-couchdb:1.0.1@sha256:64c4042fb1a75f178bba214a235b3d99aa9483f893f11215b4aecfb2c4ff7040
+    image: docker.io/oleduc/docker-obsidian-livesync-couchdb:1.1.0@sha256:fa23e4b932f099e398e44d695866f06aca8c56785a18fea7d4ed72c63b051208
     container_name: couchdb-obsidian-livesync
     restart: unless-stopped
     environment:
