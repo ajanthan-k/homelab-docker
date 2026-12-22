@@ -1,6 +1,6 @@
 services:
   caddy:
-    image: docker.io/technoguyfication/caddy-cloudflare:latest@sha256:ed8add5474d91ab198006698a6e048645b93b9e37855fef18e7c35953a9d8c53
+    image: docker.io/caddybuilds/caddy-cloudflare:2.11.9@sha256:17505a5e55432764957953787b065f400a1f1a0c280c3b4da2c99ce4746708d6
     container_name: caddy
     command: [caddy, run, --watch, --config, /etc/caddy/Caddyfile, --adapter, caddyfile]
     labels:

@@ -1,5 +1,7 @@
 {
 	acme_dns cloudflare {$CLOUDFLARE_API_TOKEN}
+	# Check ACME records with public DNS; the local resolver can stall the check.
+	tls_resolvers 1.1.1.1 1.0.0.1
 	admin 0.0.0.0:2019
 }
 
