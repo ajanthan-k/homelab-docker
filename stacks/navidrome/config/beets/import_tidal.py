@@ -17,9 +17,16 @@ from mutagen.flac import FLAC
 import yaml
 
 
+# Soulbeet keeps each music folder's beets database beside its own database.
+DATABASE = "/data/beets-libraries/music/.beets_library.db"
+
+
 def library():
+    # Opening a missing database would create an empty one and import everything again.
+    if not Path(DATABASE).is_file():
+        raise RuntimeError(f"beets database not found: {DATABASE}")
     # Paths in this beets database are relative to the managed music directory.
-    return Library("/music/.beets_library.db", directory="/music")
+    return Library(DATABASE, directory="/music")
 
 
 def norm(value):
@@ -54,7 +61,7 @@ def run(paths, *, singletons=False, match=False, quiet=False):
             config["import"]["duplicate_action"] = "keep"
         config_path = str(Path(temporary) / "config.yaml")
         Path(config_path).write_text(yaml.safe_dump(config, sort_keys=False))
-        command = ["beet", "-c", config_path, "-l", "/music/.beets_library.db",
+        command = ["beet", "-c", config_path, "-l", DATABASE,
                    "-d", "/music", "import", "-c"]
         if quiet or singletons:
             command.append("-q")
@@ -97,6 +104,26 @@ def tracks(files):
         print("No new individual tracks to import.", flush=True)
 
 
+def clean_staging(files, unimported):
+    """Delete staged files whose recording is safely in the library."""
+    owned = {norm(i.isrc) for i in library().items() if i.isrc and present(i)}
+    removed = kept = 0
+    for path in files:
+        isrc = norm(read(path).isrc)
+        if isrc and isrc in owned and not any(path.is_relative_to(d) for d in unimported):
+            path.unlink()
+            removed += 1
+            parent = path.parent
+            while parent not in (Path("/tidal/albums"), Path("/tidal/tracks"), Path("/tidal")):
+                if any(parent.iterdir()):
+                    break
+                parent.rmdir()
+                parent = parent.parent
+        else:
+            kept += 1
+    print(f"Removed {removed} staged files; kept {kept} not found in the library.", flush=True)
+
+
 def signature(items):
     items = list(items)
     if not items or not all(i.isrc for i in items):
@@ -113,6 +140,7 @@ def remember(album, source_id):
 def albums(files, *, match=False, quiet=False):
     map_path = Path("/tidal/.releases.json")
     release_map = json.loads(map_path.read_text()) if map_path.exists() else {}
+    unimported = set()
     groups = defaultdict(list)
     for path in files:
         release_dir = next((p for p in path.parents
@@ -178,9 +206,11 @@ def albums(files, *, match=False, quiet=False):
         if not imported:
             if match:
                 print(f"No album imported for {display}; review the metadata match.", flush=True)
+                unimported.add(folder)
                 continue
             raise RuntimeError(f"beets did not import {display}")
         remember(imported[-1], source_id)
+    return unimported
 
 
 def main():
@@ -188,7 +218,10 @@ def main():
     parser.add_argument("mode", choices=["albums", "tracks", "all"], default="all", nargs="?")
     parser.add_argument("--quiet", action="store_true")
     parser.add_argument("--match", action="store_true")
+    parser.add_argument("--keep", action="store_true", help="keep staged downloads after importing")
     args = parser.parse_args()
+    staged = []
+    unimported = set()
     before_ids = {item.id for item in library().items()}
     for batch in ("albums", "tracks"):
         if args.mode not in (batch, "all"):
@@ -205,7 +238,8 @@ def main():
         elif batch == "tracks":
             tracks(files)
         else:
-            albums(files, match=args.match, quiet=args.quiet)
+            unimported = albums(files, match=args.match, quiet=args.quiet)
+        staged += files
     # Directory timestamp restoration can leave NFS readdir caches unaware
     # of new files even though direct opens succeed. Refresh new directories
     # and their ancestors so Navidrome can enumerate the imported files.
@@ -244,6 +278,9 @@ def main():
             raise RuntimeError("Imported audio failed decoding; staged originals were retained:\n" +
                                "\n".join(errors))
         print(f"Verified decoding of {len(new_files)} newly imported FLAC files.", flush=True)
+    # Reached only when every import and decode check above succeeded.
+    if staged and not args.keep:
+        clean_staging(staged, unimported)
 
 
 if __name__ == "__main__":

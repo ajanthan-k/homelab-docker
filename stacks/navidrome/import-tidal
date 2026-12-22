@@ -7,9 +7,9 @@ cd -- "$(dirname -- "${BASH_SOURCE[0]}")"
 # Soulbeet-managed import, which does not share this lock.
 exec 9>.tidal-import.lock
 flock -n 9 || { echo 'Another Tidal import is running.' >&2; exit 1; }
-tty_options=()
-if [[ ! -t 0 || ! -t 1 ]]; then tty_options=(-T); fi
+tty_options=(-i)
+if [[ -t 0 && -t 1 ]]; then tty_options=(-it); fi
 
-docker compose exec "${tty_options[@]}" soulbeet \
+docker exec "${tty_options[@]}" soulbeet \
   /usr/bin/python3 /config/import_tidal.py "$@"
 echo 'Beets finished; review any skipped items above. Navidrome scans every five minutes or from its UI.'
