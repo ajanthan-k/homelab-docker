@@ -16,6 +16,19 @@
       enabled: false,
     },
     {
+      description: 'Soulbeet: skip betas, only take stable -full images',
+      matchPackageNames: ['docker.io/docccccc/soulbeet'],
+      versioning: 'regex:^(?<major>\\d+)\\.(?<minor>\\d+)\\.(?<patch>\\d+)(-(?<prerelease>(alpha|beta|rc)[-.]?\\d+))?-full$',
+      allowedVersions: '/^\\d+\\.\\d+\\.\\d+-full$/',
+    },
+    {
+      description: 'Renovate counts 1.0.0-beta to 1.0.0 as a patch, so allow it',
+      matchPackageNames: ['docker.io/docccccc/soulbeet'],
+      matchCurrentValue: '/-(alpha|beta|rc)/',
+      matchUpdateTypes: ['patch'],
+      enabled: true,
+    },
+    {
       description: 'Databases and sidecars: update manually',
       matchPackageNames: [
         '/redis/',

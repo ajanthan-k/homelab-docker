@@ -32,7 +32,7 @@ services:
       start_period: 30s
 
   soulbeet:
-    image: docker.io/docccccc/soulbeet:full@sha256:8064d59f57941bcd7e360d4efd6a4f9c6b0bc428659bed49164ca1f3619d2419
+    image: docker.io/docccccc/soulbeet:1.0.0-beta-5-full@sha256:91728b4eeb6fb746712f9d64b16e63e92077a5d99753f1a0d2d88dda6f4a814a
     container_name: soulbeet
     networks: [default, caddy_proxy]
     user: "1000:1000"
