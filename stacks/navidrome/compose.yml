@@ -110,6 +110,62 @@ services:
         target: /music
         bind:
           create_host_path: false
+      # Albums requested by Aurral; it collects and then removes them.
+      - type: bind
+        source: /mnt/data/tidal/aurral
+        target: /shared/nzb_downloads
+        bind:
+          create_host_path: false
+
+  # Trial. Finds, previews and downloads music through Tidarr and slskd.
+  aurral:
+    image: ghcr.io/lklynet/aurral:3.4.1@sha256:1e516567425226bbb61adb770c8746170c576b1e401f6cb7c2f973f200868399
+    container_name: aurral
+    networks: [default, caddy_proxy]
+    restart: unless-stopped
+    environment:
+      TZ: Europe/London
+      PUID: "1000"
+      PGID: "1000"
+      LIBRARY_FOLDER: /library
+      AURRAL_PUBLIC_URL: https://aurral.internal.ajanthank.com
+      # Where each downloader says its files are | where Aurral sees them
+      PATH_MAPPINGS: slskd|/downloads|/soulseek;tidarr|/downloads|/tidal
+    volumes:
+      - /docker/stacks/navidrome/data/aurral:/config
+      # Aurral writes only to its own subfolder of the music library.
+      - type: bind
+        source: /mnt/data/media/music/Aurral
+        target: /library
+        bind:
+          create_host_path: false
+      # The rest is read-only, at the same path as in Navidrome so that
+      # playlists work in both.
+      - type: bind
+        source: /mnt/data/media/music
+        target: /music
+        read_only: true
+        bind:
+          create_host_path: false
+      # Hide Aurral's own folder here, or it would index those files twice.
+      - type: tmpfs
+        target: /music/Aurral
+      - type: bind
+        source: /mnt/data/soulseek/downloads
+        target: /soulseek
+        bind:
+          create_host_path: false
+      - type: bind
+        source: /mnt/data/tidal/aurral
+        target: /tidal
+        bind:
+          create_host_path: false
+    healthcheck:
+      test: [CMD, python3, -c, "import urllib.request; urllib.request.urlopen('http://127.0.0.1:3001/api/health/live', timeout=4).close()"]
+      interval: 30s
+      timeout: 5s
+      retries: 5
+      start_period: 60s
 
   slskd:
     image: slskd/slskd:0.26.2@sha256:d0963a3e5b16facd295bf4f2156dad0182f246b1b21a032cae12f5494c694843
