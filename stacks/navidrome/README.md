@@ -89,15 +89,21 @@ Soulbeet stays in place until the trial is over.
 - Aurral names and tags these files. beets doesn't know about them, so don't move
   or rename them with beets.
 - Aurral can play the rest of the library but only has read-only access to it.
-- Full-song previews come from YouTube. AAC is turned off in the quality profile so
-  that YouTube audio is never kept as a download.
+- Version 3.4.1 only plays 30-second previews. Full-song previews from YouTube are
+  in the nightly builds and should reach the next stable release. When they do,
+  turn yt-dlp on in Aurral. Keep AAC off in the quality profile so that YouTube
+  audio is never kept as a download.
+- Korean songs can fail through Tidarr when Tidal only lists the English title.
+  Aurral then tries slskd.
+- Aurral has its own Administrator key, `aurral`, in `data/slskd/slskd.yml`. With a
+  lesser role it can't read the downloads path, so it never collects the files.
 - Tidarr downloads whole albums. For a single song, Aurral keeps the song and
   deletes the rest. Albums wait in `/mnt/data/tidal/aurral` until collected.
 - Aurral's developers have frozen the built-in Tidarr connector:
   <https://github.com/lklynet/aurral/issues/2970>.
 
 To end the trial, remove the `aurral` service, its Caddy route and its Homepage
-entry, and the `/shared/nzb_downloads` mount from Tidarr. Import anything worth
+entry, the `/shared/nzb_downloads` mount from Tidarr and the `aurral` key from slskd. Import anything worth
 keeping from the `Aurral` folder with beets, then delete
 `/docker/stacks/navidrome/data/aurral`.
 
