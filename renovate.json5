@@ -11,6 +11,11 @@
   ignoreTests: true,
   packageRules: [
     {
+      description: 'Skip patch releases; the next minor or major update includes them',
+      matchUpdateTypes: ['patch'],
+      enabled: false,
+    },
+    {
       description: 'Databases and sidecars: update manually',
       matchPackageNames: [
         '/redis/',
