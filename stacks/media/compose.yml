@@ -1,6 +1,6 @@
 services:
   radarr:
-    image: ghcr.io/hotio/radarr:release-7.0.3.10918@sha256:2d53019fa4a9da7aaff372fa477a666eaecf7a1370b2231ccf1db02b8a0ca305
+    image: ghcr.io/hotio/radarr:release-7.1.2.11103@sha256:2f234e96904424c22c373ce819915fae40d3eb6d93a1f396b47cd42b77749699
     container_name: radarr
     networks: [default, caddy_proxy]
     restart: unless-stopped
