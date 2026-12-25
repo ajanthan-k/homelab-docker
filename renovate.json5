@@ -32,6 +32,7 @@
       description: 'Databases and sidecars: update manually',
       matchPackageNames: [
         '/redis/',
+        '/valkey/',
         '/postgres/',
         '/postgis/',
         '/pgvecto-rs/',

@@ -1,5 +1,6 @@
 # covered by db-dump
 /docker/stacks/*/data/postgres
+/docker/stacks/immich/data/cache
 /docker/stacks/immich/data/model-cache
 /docker/stacks/pocket-id/data/cache
 /docker/stacks/jellyfin/data/jellyfin/cache

@@ -8,7 +8,7 @@ x-immich-env: &immich-env
 
 services:
   immich-server:
-    image: ghcr.io/immich-app/immich-server:v3.4.3@sha256:28d427a66d98fd2812211fb596639eab213d3450472b458601cf8de8d2e81440
+    image: ghcr.io/immich-app/immich-server:v4.0.1@sha256:f77527b0defb6cb2a031913d654664096258383d80888cae77c15661b9593907
     container_name: immich_server
     restart: unless-stopped
     devices:
@@ -17,30 +17,29 @@ services:
     volumes:
       - /mnt/storage/immich:/usr/src/app/upload
       - /docker/stacks/immich/data/server:/data
+      - /docker/stacks/immich/data/cache:/cache
     depends_on: [redis, database]
     networks: [default, caddy_proxy]
 
   immich-machine-learning:
-    image: ghcr.io/immich-app/immich-machine-learning:v3.4.3@sha256:a8a8c972335745250e80b45d4bbaa5f011c3d66f17729f4ecb0ce9147d07525d
+    image: ghcr.io/immich-app/immich-machine-learning:v4.0.1@sha256:0d8d2f2fcb6da353f4b1ed033300f96748b4a22153bea0d7c47f95053637ccc5
     container_name: immich_machine_learning
     restart: unless-stopped
-    environment:
-      <<: *immich-env
-      MACHINE_LEARNING_MODEL_REVISION: v2
+    environment: *immich-env
     volumes:
       - /docker/stacks/immich/data/model-cache:/cache
 
   redis:
-    image: docker.io/redis:6.2-alpine@sha256:328fe6a5822256d065debb36617a8169dbfbd77b797c525288e465f56c1d392b
+    image: docker.io/valkey/valkey:9@sha256:3add1a336a920ea54770a001ab6feb3da5fceea96a40373a3a2cd469b815f0b7
     container_name: immich_redis
     restart: always
     volumes:
       - /docker/stacks/immich/data/redis:/data
     healthcheck:
-      test: redis-cli ping || exit 1
+      test: redis-cli ping | grep -q PONG || exit 1
 
   database:
-    image: ghcr.io/immich-app/postgres:14-vectorchord0.4.3-pgvectors0.2.0@sha256:bcf63357191b76a916ae5eb93464d65c07511da41e3bf7a8416db519b40b1c23
+    image: ghcr.io/immich-app/postgres:19-vectorchord1.5.0-upgrade@sha256:2f889bba4bae8f4dea738d6211339cd062a9ff59793d8eeafc820e2874c4d5ed
     container_name: immich_postgres
     restart: always
     shm_size: 128mb
