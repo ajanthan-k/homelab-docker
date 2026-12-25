@@ -39,7 +39,7 @@ services:
       test: redis-cli ping | grep -q PONG || exit 1
 
   database:
-    image: ghcr.io/immich-app/postgres:19-vectorchord1.5.0-upgrade@sha256:2f889bba4bae8f4dea738d6211339cd062a9ff59793d8eeafc820e2874c4d5ed
+    image: ghcr.io/immich-app/postgres:19-vectorchord1.5.0@sha256:a1c18549fff597b92a7b7dbe25aac3f0a284195b2ca49d89a5fb15a1a226e0c3
     container_name: immich_postgres
     restart: always
     shm_size: 128mb
@@ -48,7 +48,7 @@ services:
       POSTGRES_USER: postgres
       POSTGRES_DB: immich
       POSTGRES_INITDB_ARGS: --data-checksums
-      DB_STORAGE_TYPE: HDD
+      DB_STORAGE_TYPE: SSD
     volumes:
       - /docker/stacks/immich/data/postgres:/var/lib/postgresql/data
 
