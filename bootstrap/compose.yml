@@ -17,7 +17,7 @@ services:
     volumes: *storage
     networks: [default, outbound]
   doco-cd:
-    image: ghcr.io/kimdre/doco-cd:0.145.0@sha256:a39a6cfd7fdb2b534c9a2e4d5602897fd9a1833213d3c133d3ce7bf146a8a5c6
+    image: ghcr.io/kimdre/doco-cd:0.146.0@sha256:f1e08e724653f290d4dc5fd08bcf9dd93bd538993eb1917d86e9331be4b73ad6
     restart: unless-stopped
     depends_on: [op-connect-api, op-connect-sync]
     networks: [default, outbound]
